@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wishlist — Super Observation Console</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="app">
+
+  <header class="hd">
+    <div>
+      <h1>Wishlist</h1>
+      <p class="hd__s">Standing intents. An entry can exist before any data does — that is what tells the system to start looking.</p>
+    </div>
+    <button type="button" class="new">+ New entry</button>
+  </header>
+
+  <p class="synth">Illustrative data — no listings ingested, no crawler connected.</p>
+
+  <!-- ENTRY 1: both triggers armed -->
+  <article class="e">
+    <div class="field" aria-hidden="true">
+      <span class="band" style="--x:44%;--w:26%;--i:.68"></span>
+      <span class="band" style="--x:34%;--w:12%;--i:.5"></span>
+    </div>
+    <div class="e__g">
+      <div class="e__hd">
+        <div class="e__id">
+          <h2>iPhone 13 128GB</h2>
+          <span class="cond">likenew or better</span>
+        </div>
+        <span class="arm arm--on">Both triggers active</span>
+      </div>
+
+      <div class="e__nums">
+        <div class="n"><span class="k">Your target</span><span class="v">6.500.000<i>₫</i></span></div>
+        <div class="n"><span class="k">Baseline</span><span class="v v--dim">8.400.000<i>₫</i></span></div>
+        <div class="n"><span class="k">Sample</span><span class="v v--dim">19 <s>· 21d</s></span></div>
+      </div>
+
+      <ul class="trig">
+        <li class="t t--on">
+          <span class="tk">Target price</span>
+          <span class="tv">alerts on any listing at or below 6.500.000₫</span>
+          <span class="ts">active</span>
+        </li>
+        <li class="t t--on">
+          <span class="tk">Below baseline</span>
+          <span class="tv">alerts at 20% or more under 8.400.000₫</span>
+          <span class="ts">active</span>
+        </li>
+      </ul>
+
+      <div class="hist">
+        <p class="hist__k">2 alerts, deduplicated per listing</p>
+        <div class="al">
+          <span class="al__p">5.900.000<s>₫</s></span>
+          <span class="al__t">both triggers</span>
+          <span class="al__c">fb_group / 4471</span>
+          <span class="al__a">14m ago</span>
+        </div>
+        <div class="al">
+          <span class="al__p">6.100.000<s>₫</s></span>
+          <span class="al__t">target price</span>
+          <span class="al__c">chotot.vn</span>
+          <span class="al__a">2d ago</span>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ENTRY 2: cold start — target armed, baseline waiting -->
+  <article class="e e--cold">
+    <div class="field field--void" aria-hidden="true"></div>
+    <div class="e__g">
+      <div class="e__hd">
+        <div class="e__id">
+          <h2>Galaxy Buds 4</h2>
+          <span class="cond">likenew or better</span>
+        </div>
+        <span class="arm arm--half">Target only</span>
+      </div>
+
+      <div class="e__nums">
+        <div class="n"><span class="k">Your target</span><span class="v">2.500.000<i>₫</i></span></div>
+        <div class="n"><span class="k">Baseline</span><span class="v v--none">no data</span></div>
+        <div class="n"><span class="k">Retail</span><span class="v v--dim">4.290.000<i>₫</i> <s>31 Jul</s></span></div>
+      </div>
+
+      <ul class="trig">
+        <li class="t t--on">
+          <span class="tk">Target price</span>
+          <span class="tv">alerts on any listing at or below 2.500.000₫ — works from the first listing ever observed</span>
+          <span class="ts">active</span>
+        </li>
+        <li class="t t--wait">
+          <span class="tk">Below baseline</span>
+          <span class="tv">needs 8 comparables before a baseline can be computed</span>
+          <span class="ts ts--wait">0 of 8</span>
+        </li>
+      </ul>
+
+      <div class="cold">
+        <p class="cold__h">Cold start</p>
+        <p class="cold__b">Nothing has been observed for this item type. Two channels are configured to search for it, added when this entry was created.</p>
+        <div class="cold__c">
+          <span class="cm">chotot.vn</span>
+          <span class="cm">fb_group / 4471</span>
+          <span class="cm cm--term">“galaxy buds 4”</span>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ENTRY 3: watch, no target -->
+  <article class="e">
+    <div class="field" aria-hidden="true">
+      <span class="band" style="--x:40%;--w:28%;--i:.93"></span>
+      <span class="band" style="--x:72%;--w:12%;--i:.4"></span>
+    </div>
+    <div class="e__g">
+      <div class="e__hd">
+        <div class="e__id">
+          <h2>Xiaomi Redmi Note 13</h2>
+          <span class="cond">fullbox</span>
+        </div>
+        <span class="arm arm--half">Baseline only</span>
+      </div>
+
+      <div class="e__nums">
+        <div class="n"><span class="k">Your target</span><span class="v v--none">none set</span></div>
+        <div class="n"><span class="k">Baseline</span><span class="v">3.200.000<i>₫</i></span></div>
+        <div class="n"><span class="k">Sample</span><span class="v v--dim">26 <s>· 21d</s></span></div>
+      </div>
+
+      <ul class="trig">
+        <li class="t t--off">
+          <span class="tk">Target price</span>
+          <span class="tv">no target set, so no target alerts</span>
+          <span class="ts ts--off">inactive</span>
+        </li>
+        <li class="t t--on">
+          <span class="tk">Below baseline</span>
+          <span class="tv">alerts at 20% or more under 3.200.000₫ — the baseline supplies the number you did not</span>
+          <span class="ts">active</span>
+        </li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- ENTRY 4: thin data -->
+  <article class="e e--thin">
+    <div class="field field--thin" aria-hidden="true">
+      <span class="band" style="--x:48%;--w:6%;--i:.24"></span>
+      <span class="band" style="--x:57%;--w:5%;--i:.18"></span>
+    </div>
+    <div class="e__g">
+      <div class="e__hd">
+        <div class="e__id">
+          <h2>Sony WH-1000XM4</h2>
+          <span class="cond">99% or better</span>
+        </div>
+        <span class="arm arm--half">Target only</span>
+      </div>
+
+      <div class="e__nums">
+        <div class="n"><span class="k">Your target</span><span class="v">1.900.000<i>₫</i></span></div>
+        <div class="n"><span class="k">Baseline</span><span class="v v--none">not computed</span></div>
+        <div class="n"><span class="k">Retail</span><span class="v v--dim">6.990.000<i>₫</i> <s>31 Jul</s></span></div>
+      </div>
+
+      <ul class="trig">
+        <li class="t t--on">
+          <span class="tk">Target price</span>
+          <span class="tv">alerts on any listing at or below 1.900.000₫</span>
+          <span class="ts">active</span>
+        </li>
+        <li class="t t--wait">
+          <span class="tk">Below baseline</span>
+          <span class="tv">3 comparables observed, 8 required — no baseline computed, so no signal is claimed</span>
+          <span class="ts ts--wait">3 of 8</span>
+        </li>
+      </ul>
+
+      <div class="hist">
+        <p class="hist__k">1 alert</p>
+        <div class="al">
+          <span class="al__p">1.850.000<s>₫</s></span>
+          <span class="al__t">target price</span>
+          <span class="al__c">chotot.vn</span>
+          <span class="al__a">14m ago</span>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <footer class="foot">
+    <p>A listing alerts at most once per entry, however many times it is re-observed. Alerts are advisory — nothing acts on one.</p>
+  </footer>
+</div>
+
+<style>
+  :root {
+    --void:#070B10; --deep:#0B1119;
+    --glass:rgba(255,255,255,.05); --glass2:rgba(255,255,255,.08);
+    --hair:rgba(255,255,255,.13); --hair2:rgba(255,255,255,.065);
+    --fg:#EAF1F6; --fg2:#9AAEBD; --fg3:#8CA0AD;
+    --signal:#38D6E0; --ember:#FF7A45; --amber:#F2B33D; --ok:#54E39B;
+    --d: Manrope, ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --t: "Be Vietnam Pro", ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --void:#EDF1F5; --deep:#E3E9EF;
+      --glass:rgba(255,255,255,.66); --glass2:rgba(255,255,255,.86);
+      --hair:rgba(10,25,40,.15); --hair2:rgba(10,25,40,.075);
+      --fg:#0C1821; --fg2:#3D5568; --fg3:#4C6072;
+      --signal:#0A6E78; --ember:#A83505; --amber:#7A5608; --ok:#11784F;
+    }
+  }
+  :root[data-theme="dark"] {
+    --void:#070B10; --deep:#0B1119;
+    --glass:rgba(255,255,255,.05); --glass2:rgba(255,255,255,.08);
+    --hair:rgba(255,255,255,.13); --hair2:rgba(255,255,255,.065);
+    --fg:#EAF1F6; --fg2:#9AAEBD; --fg3:#8CA0AD;
+    --signal:#38D6E0; --ember:#FF7A45; --amber:#F2B33D; --ok:#54E39B;
+  }
+  :root[data-theme="light"] {
+    --void:#EDF1F5; --deep:#E3E9EF;
+    --glass:rgba(255,255,255,.66); --glass2:rgba(255,255,255,.86);
+    --hair:rgba(10,25,40,.15); --hair2:rgba(10,25,40,.075);
+    --fg:#0C1821; --fg2:#3D5568; --fg3:#4C6072;
+    --signal:#0A6E78; --ember:#A83505; --amber:#7A5608; --ok:#11784F;
+  }
+
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--void); color:var(--fg); font-family:var(--d); font-size:0.82rem; line-height:1.5; -webkit-font-smoothing:antialiased; }
+  .app { max-width:820px; margin:0 auto; padding:0 14px 44px; }
+
+  .hd { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; flex-wrap:wrap; padding:24px 2px 8px; }
+  .hd h1 { margin:0; font-weight:800; font-size:clamp(1.5rem,6vw,1.9rem); letter-spacing:-.04em; text-wrap:balance; }
+  .hd__s { margin:5px 0 0; font-size:.8125rem; color:var(--fg2); max-width:54ch; }
+  .new { font-family:inherit; font-size:.85rem; font-weight:700; border-radius:9px; padding:12px 16px; min-height:48px; cursor:pointer; background:var(--fg); color:var(--void); border:1px solid var(--fg); flex:none; }
+  .new:focus-visible { outline:2px solid var(--signal); outline-offset:2px; }
+  .synth { margin:0 2px 16px; font-size:.7rem; color:var(--fg3); }
+
+  .field { position:absolute; inset:0; overflow:hidden; }
+  .band { position:absolute; top:0; bottom:0; left:var(--x); width:var(--w); background:linear-gradient(90deg,transparent,color-mix(in oklab,var(--signal) calc(var(--i)*70%),transparent),transparent); filter:blur(13px); }
+  .field--thin { opacity:.8; }
+  .field--void { background:#000; }
+  @media (prefers-color-scheme: light) { .field--void { background:#CCD6DE; } }
+  :root[data-theme="light"] .field--void { background:#CCD6DE; }
+  :root[data-theme="dark"] .field--void { background:#000; }
+
+  .e { position:relative; border-radius:16px; overflow:hidden; background:var(--deep); border:1px solid var(--hair2); margin-bottom:12px; }
+  .e__g { position:relative; background:var(--glass); backdrop-filter:blur(24px) saturate(140%); -webkit-backdrop-filter:blur(24px) saturate(140%); padding:16px; }
+
+  .e__hd { display:flex; align-items:flex-start; justify-content:space-between; gap:14px; flex-wrap:wrap; }
+  .e__id { display:flex; align-items:baseline; gap:9px; flex-wrap:wrap; }
+  .e__hd h2 { margin:0; font-size:1.05rem; font-weight:700; letter-spacing:-.025em; }
+  .cond { font-size:.63rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--fg3); border:1px solid var(--hair); border-radius:999px; padding:3px 9px; white-space:nowrap; }
+  .arm { font-size:0.72rem; font-weight:700; letter-spacing:.05em; padding:6px 11px; border-radius:999px; border:1px solid var(--hair); white-space:nowrap; }
+  .arm--on { color:var(--ok); border-color:color-mix(in oklab,var(--ok) 40%,transparent); }
+  .arm--half { color:var(--amber); border-color:color-mix(in oklab,var(--amber) 42%,transparent); }
+
+  .e__nums { display:flex; gap:24px; flex-wrap:wrap; margin:14px 0 0; padding:13px 0; border-top:1px solid var(--hair2); border-bottom:1px solid var(--hair2); }
+  .n { display:flex; flex-direction:column; gap:3px; }
+  .k { font-size:.62rem; font-weight:500; letter-spacing:.09em; text-transform:uppercase; color:var(--fg3); }
+  .v { font-size:1.05rem; font-weight:800; font-variant-numeric:tabular-nums; letter-spacing:-.03em; }
+  .v i { font-style:normal; font-size:.62em; font-weight:700; }
+  .v s { text-decoration:none; font-size:.7em; font-weight:500; color:var(--fg3); }
+  .v--dim { color:var(--fg2); font-weight:700; }
+  .v--none { color:var(--fg3); font-weight:500; font-size:.88rem; }
+
+  .trig { list-style:none; margin:14px 0 0; padding:0; display:flex; flex-direction:column; gap:8px; }
+  .t { display:grid; grid-template-columns:1fr auto; gap:3px 10px; padding:11px 12px; border-radius:9px; border:1px solid var(--hair2); background:var(--glass2); }
+  .tk { font-size:.78rem; font-weight:700; }
+  .tv { grid-column:1; font-size:.75rem; color:var(--fg2); line-height:1.5; max-width:58ch; }
+  .ts { grid-row:1; grid-column:2; font-size:.65rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--ok); white-space:nowrap; }
+  .ts--wait { color:var(--fg3); font-variant-numeric:tabular-nums; }
+  .ts--off { color:var(--fg3); }
+  .t--wait { border-style:dashed; }
+  .t--off { opacity:.62; }
+
+  .hist { margin-top:14px; padding-top:13px; border-top:1px solid var(--hair2); }
+  .hist__k { margin:0 0 9px; font-size:.66rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--fg3); }
+  .al { display:flex; align-items:baseline; gap:11px; flex-wrap:wrap; padding:7px 0; }
+  .al__p { font-size:.9rem; font-weight:800; font-variant-numeric:tabular-nums; letter-spacing:-.03em; }
+  .al__p s { text-decoration:none; font-size:.7em; font-weight:600; }
+  .al__t { font-size:.65rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--signal); }
+  .al__c { font-size:.72rem; color:var(--fg3); font-weight:600; }
+  .al__a { font-size:.72rem; color:var(--fg3); margin-left:auto; }
+
+  .cold { margin-top:14px; padding:13px; border-radius:9px; border:1px dashed var(--hair); background:var(--glass2); }
+  .cold__h { margin:0 0 6px; font-size:.66rem; font-weight:700; letter-spacing:.11em; text-transform:uppercase; color:var(--amber); }
+  .cold__b { font-family:var(--t); margin:0; font-size:.79rem; color:var(--fg2); line-height:1.55; max-width:60ch; }
+  .cold__c { display:flex; gap:7px; flex-wrap:wrap; margin-top:11px; }
+  .cm { font-size:.72rem; font-weight:600; color:var(--fg2); border:1px solid var(--hair); border-radius:999px; padding:5px 11px; }
+  .cm--term { color:var(--signal); border-color:color-mix(in oklab,var(--signal) 40%,transparent); }
+
+  .foot { padding:20px 2px 0; margin-top:8px; border-top:1px solid var(--hair2); }
+  .foot p { margin:0; font-size:.78rem; color:var(--fg2); max-width:64ch; }
+
+  @media (min-width:640px) {
+    .app { padding:0 20px 48px; }
+    .e__nums { gap:38px; }
+  }
+</style>
+
+</body>
+</html>

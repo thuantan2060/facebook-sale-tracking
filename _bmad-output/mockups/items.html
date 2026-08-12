@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Items — Super Observation Console</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="app">
+
+  <header class="hd">
+    <div>
+      <h1>Items</h1>
+      <p class="hd__s">What each item type goes for, and the listings behind the number.</p>
+    </div>
+    <span class="stamp">12 tracked · 9 with a baseline</span>
+  </header>
+
+  <p class="synth">Illustrative data — no listings ingested, no crawler connected.</p>
+
+  <!-- SEARCH -->
+  <div class="search">
+    <div class="field" aria-hidden="true"><span class="wash" style="--x:0%;--w:40%"></span></div>
+    <div class="search__g">
+      <label class="sr" for="q">Search item types</label>
+      <input id="q" type="search" placeholder="Search item types…" value="" autocomplete="off">
+      <div class="chips" role="group" aria-label="Filters">
+        <button type="button" class="chip chip--on">All</button>
+        <button type="button" class="chip">With baseline <s>9</s></button>
+        <button type="button" class="chip">Thin <s>2</s></button>
+        <button type="button" class="chip">No data <s>1</s></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROW 1: strong, expanded -->
+  <article class="it it--open">
+    <div class="field" aria-hidden="true">
+      <span class="band" style="--x:44%;--w:26%;--i:.68"></span>
+      <span class="band" style="--x:34%;--w:12%;--i:.5"></span>
+      <span class="band" style="--x:72%;--w:14%;--i:.44"></span>
+    </div>
+    <div class="it__g">
+      <button class="it__top" type="button" aria-expanded="true" aria-controls="p-1">
+        <span class="it__id">
+          <span class="it__n">iPhone 13 128GB</span>
+          <span class="cond">likenew</span>
+        </span>
+        <span class="it__base">
+          <span class="k">Baseline</span>
+          <span class="v">8.400.000<i>₫</i></span>
+        </span>
+        <span class="caret" aria-hidden="true">▾</span>
+      </button>
+
+      <div class="it__meta">
+        <span class="m"><span class="k">Spread</span><span class="mv">7.9 – 9.1tr</span></span>
+        <span class="m"><span class="k">Window</span><span class="mv">21 days</span></span>
+        <span class="m"><span class="k">Retail</span><span class="mv mv--dim">—</span></span>
+        <span class="m m--push"><span class="cov cov--ok">19 comparables</span></span>
+      </div>
+
+      <div class="pan" id="p-1">
+        <p class="pan__h">The 19 listings this baseline was computed from</p>
+        <ul class="lst">
+          <li>
+            <span class="l1"><b>8.900.000<s>₫</s></b><span class="lch">chotot.vn</span><span class="lt">2d</span></span>
+            <p class="lv" lang="vi">“iPhone 13 128GB likenew, pin 94%, fullbox còn bảo hành.”</p>
+          </li>
+          <li>
+            <span class="l1"><b>8.500.000<s>₫</s></b><span class="lch">fb_group / 4471</span><span class="lt">3d</span></span>
+            <p class="lv" lang="vi">“Bán iPhone 13 màu đen, máy zin, pin 91%, có hộp sạc.”</p>
+          </li>
+          <li>
+            <span class="l1"><b>8.200.000<s>₫</s></b><span class="lch">fb_group / 8820</span><span class="lt">5d</span></span>
+            <p class="lv" lang="vi">“iPhone 13 128GB, ngoại hình đẹp 98%, pin 89%, đủ phụ kiện.”</p>
+          </li>
+          <li class="lo">
+            <span class="l1"><b>7.900.000<s>₫</s></b><span class="lch">chotot.vn</span><span class="lt">6d</span><span class="lx">low end</span></span>
+            <p class="lv" lang="vi">“Cần bán nhanh iPhone 13, máy dùng kỹ, pin 88%.”</p>
+          </li>
+        </ul>
+        <p class="pan__f">Showing 4 of 19. <a href="#0">Open the full comparable set</a></p>
+      </div>
+    </div>
+  </article>
+
+  <!-- ROW 2: strong, collapsed -->
+  <article class="it">
+    <div class="field" aria-hidden="true">
+      <span class="band" style="--x:40%;--w:30%;--i:.93"></span>
+      <span class="band" style="--x:30%;--w:11%;--i:.46"></span>
+      <span class="band" style="--x:74%;--w:13%;--i:.4"></span>
+    </div>
+    <div class="it__g">
+      <button class="it__top" type="button" aria-expanded="false">
+        <span class="it__id">
+          <span class="it__n">Xiaomi Redmi Note 13</span>
+          <span class="cond">fullbox</span>
+        </span>
+        <span class="it__base">
+          <span class="k">Baseline</span>
+          <span class="v">3.200.000<i>₫</i></span>
+        </span>
+        <span class="caret" aria-hidden="true">▸</span>
+      </button>
+      <div class="it__meta">
+        <span class="m"><span class="k">Spread</span><span class="mv">2.9 – 3.5tr</span></span>
+        <span class="m"><span class="k">Window</span><span class="mv">21 days</span></span>
+        <span class="m"><span class="k">Retail</span><span class="mv mv--dim">4.190.000₫ <s>28 Jul</s></span></span>
+        <span class="m m--push"><span class="cov cov--ok">26 comparables</span></span>
+      </div>
+
+    </div>
+  </article>
+
+  <!-- ROW 3: thin -->
+  <article class="it it--thin">
+    <div class="field field--thin" aria-hidden="true">
+      <span class="band" style="--x:48%;--w:6%;--i:.24"></span>
+      <span class="band" style="--x:57%;--w:5%;--i:.18"></span>
+      <span class="band" style="--x:64%;--w:5%;--i:.15"></span>
+    </div>
+    <div class="it__g">
+      <button class="it__top" type="button" aria-expanded="true" aria-controls="p-3">
+        <span class="it__id">
+          <span class="it__n">Sony WH-1000XM4</span>
+          <span class="cond">99%</span>
+        </span>
+        <span class="it__base">
+          <span class="k">Baseline</span>
+          <span class="v v--none">not computed</span>
+        </span>
+        <span class="caret" aria-hidden="true">▾</span>
+      </button>
+      <div class="it__meta">
+        <span class="m"><span class="k">Spread</span><span class="mv mv--none">—</span></span>
+        <span class="m"><span class="k">Window</span><span class="mv">21 days</span></span>
+        <span class="m"><span class="k">Retail</span><span class="mv mv--dim">6.990.000₫ <s>31 Jul</s></span></span>
+        <span class="m m--push"><span class="cov cov--thin">3 of 8 required</span></span>
+      </div>
+      <div class="pan" id="p-3">
+        <p class="pan__h pan__h--thin">Three listings observed. The minimum for a baseline is eight, so none was computed and no signal is claimed.</p>
+        <ul class="lst">
+          <li>
+            <span class="l1"><b>1.850.000<s>₫</s></b><span class="lch">chotot.vn</span><span class="lt">14m</span></span>
+            <p class="lv" lang="vi">“Màu đen, dùng kỹ còn 99%, có hộp.”</p>
+          </li>
+          <li>
+            <span class="l1"><b>2.100.000<s>₫</s></b><span class="lch">fb_group / 4471</span><span class="lt">4d</span></span>
+            <p class="lv" lang="vi">“Sony XM4 bản quốc tế, còn bảo hành 6 tháng, tai nghe rất êm.”</p>
+          </li>
+          <li>
+            <span class="l1"><b>2.300.000<s>₫</s></b><span class="lch">chotot.vn</span><span class="lt">9d</span></span>
+            <p class="lv" lang="vi">“XM4 fullbox nguyên seal phụ kiện, dùng 3 tháng.”</p>
+          </li>
+        </ul>
+        <p class="pan__f pan__f--thin">Five more comparable listings would make a baseline computable.</p>
+      </div>
+    </div>
+  </article>
+
+  <!-- ROW 4: cold start -->
+  <article class="it it--void">
+    <div class="field field--void" aria-hidden="true"></div>
+    <div class="it__g">
+      <button class="it__top" type="button" aria-expanded="true" aria-controls="p-4">
+        <span class="it__id">
+          <span class="it__n">Galaxy Buds 4</span>
+          <span class="cond">likenew</span>
+        </span>
+        <span class="it__base">
+          <span class="k">Baseline</span>
+          <span class="v v--none">no data</span>
+        </span>
+        <span class="caret" aria-hidden="true">▾</span>
+      </button>
+      <div class="it__meta">
+        <span class="m"><span class="k">Spread</span><span class="mv mv--none">—</span></span>
+        <span class="m"><span class="k">Window</span><span class="mv mv--none">—</span></span>
+        <span class="m"><span class="k">Retail</span><span class="mv mv--dim">4.290.000₫ <s>31 Jul</s></span></span>
+        <span class="m m--push"><span class="cov cov--void">nothing observed</span></span>
+      </div>
+      <div class="pan" id="p-4">
+        <p class="pan__h pan__h--void">No listing has been observed for this item type. It is on your wishlist with a target of 2.500.000₫, and two channels are configured to search for it.</p>
+        <div class="acts">
+          <a class="btn" href="#0">Open wishlist entry</a>
+          <a class="btn" href="#0">Check channel configuration</a>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <footer class="foot"><p>Every figure is a recorded observation. Nothing here is estimated.</p></footer>
+</div>
+
+<style>
+  :root {
+    --void:#070B10; --deep:#0B1119;
+    --glass:rgba(255,255,255,.05); --glass2:rgba(255,255,255,.08);
+    --hair:rgba(255,255,255,.13); --hair2:rgba(255,255,255,.065);
+    --fg:#EAF1F6; --fg2:#9AAEBD; --fg3:#8CA0AD;
+    --signal:#38D6E0; --ember:#FF7A45; --amber:#F2B33D; --ok:#54E39B;
+    --d: Manrope, ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --t: "Be Vietnam Pro", ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --void:#EDF1F5; --deep:#E3E9EF;
+      --glass:rgba(255,255,255,.66); --glass2:rgba(255,255,255,.86);
+      --hair:rgba(10,25,40,.15); --hair2:rgba(10,25,40,.075);
+      --fg:#0C1821; --fg2:#3D5568; --fg3:#4C6072;
+      --signal:#0A6E78; --ember:#A83505; --amber:#7A5608; --ok:#11784F;
+    }
+  }
+  :root[data-theme="dark"] {
+    --void:#070B10; --deep:#0B1119;
+    --glass:rgba(255,255,255,.05); --glass2:rgba(255,255,255,.08);
+    --hair:rgba(255,255,255,.13); --hair2:rgba(255,255,255,.065);
+    --fg:#EAF1F6; --fg2:#9AAEBD; --fg3:#8CA0AD;
+    --signal:#38D6E0; --ember:#FF7A45; --amber:#F2B33D; --ok:#54E39B;
+  }
+  :root[data-theme="light"] {
+    --void:#EDF1F5; --deep:#E3E9EF;
+    --glass:rgba(255,255,255,.66); --glass2:rgba(255,255,255,.86);
+    --hair:rgba(10,25,40,.15); --hair2:rgba(10,25,40,.075);
+    --fg:#0C1821; --fg2:#3D5568; --fg3:#4C6072;
+    --signal:#0A6E78; --ember:#A83505; --amber:#7A5608; --ok:#11784F;
+  }
+
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--void); color:var(--fg); font-family:var(--d); font-size:0.82rem; line-height:1.5; -webkit-font-smoothing:antialiased; }
+  .app { max-width:900px; margin:0 auto; padding:0 14px 44px; }
+  .sr { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+
+  .hd { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; flex-wrap:wrap; padding:24px 2px 8px; }
+  .hd h1 { margin:0; font-weight:800; font-size:clamp(1.5rem,6vw,1.9rem); letter-spacing:-.04em; text-wrap:balance; }
+  .hd__s { margin:5px 0 0; font-size:.8125rem; color:var(--fg2); }
+  .stamp { font-size:.72rem; color:var(--fg3); font-variant-numeric:tabular-nums; padding-top:6px; }
+  .synth { margin:0 2px 16px; font-size:.7rem; color:var(--fg3); }
+
+  .field { position:absolute; inset:0; overflow:hidden; }
+  .wash { position:absolute; top:0; bottom:0; left:var(--x); width:var(--w); background:linear-gradient(90deg,transparent,color-mix(in oklab,var(--signal) 26%,transparent),transparent); filter:blur(12px); }
+  .band { position:absolute; top:0; bottom:0; left:var(--x); width:var(--w); background:linear-gradient(90deg,transparent,color-mix(in oklab,var(--signal) calc(var(--i)*72%),transparent),transparent); filter:blur(12px); }
+  .field--thin { opacity:.8; }
+  .field--void { background:#000; }
+  @media (prefers-color-scheme: light) { .field--void { background:#CCD6DE; } }
+  :root[data-theme="light"] .field--void { background:#CCD6DE; }
+  :root[data-theme="dark"] .field--void { background:#000; }
+
+  .search { position:relative; border-radius:14px; overflow:hidden; background:var(--deep); border:1px solid var(--hair2); margin-bottom:14px; }
+  .search__g { position:relative; background:var(--glass); backdrop-filter:blur(24px) saturate(140%); -webkit-backdrop-filter:blur(24px) saturate(140%); padding:14px; }
+  .search input {
+    width:100%; font-family:inherit; font-size:0.88rem; color:var(--fg);
+    background:var(--glass2); border:1px solid var(--hair); border-radius:9px;
+    padding:12px 14px; min-height:48px;
+  }
+  .search input::placeholder { color:var(--fg3); }
+  .search input:focus-visible { outline:2px solid var(--signal); outline-offset:1px; }
+  .chips { display:flex; gap:7px; flex-wrap:wrap; margin-top:11px; }
+  .chip {
+    font-family:inherit; font-size:.75rem; font-weight:600; color:var(--fg2);
+    background:transparent; border:1px solid var(--hair); border-radius:999px;
+    padding:7px 12px; min-height:38px; cursor:pointer;
+  }
+  .chip s { text-decoration:none; color:var(--fg3); font-weight:500; margin-left:4px; }
+  .chip:hover { border-color:var(--fg3); }
+  .chip:focus-visible { outline:2px solid var(--signal); outline-offset:2px; }
+  .chip--on { background:var(--fg); color:var(--void); border-color:var(--fg); }
+  .chip--on s { color:var(--void); opacity:.6; }
+
+  .it { position:relative; border-radius:16px; overflow:hidden; background:var(--deep); border:1px solid var(--hair2); margin-bottom:10px; }
+  .it__g { position:relative; background:var(--glass); backdrop-filter:blur(24px) saturate(140%); -webkit-backdrop-filter:blur(24px) saturate(140%); }
+
+  .it__top {
+    display:flex; align-items:baseline; gap:12px; width:100%;
+    background:transparent; border:0; padding:15px 15px 0; cursor:pointer;
+    font-family:inherit; color:inherit; text-align:left;
+  }
+  .it__top:focus-visible { outline:2px solid var(--signal); outline-offset:-2px; }
+  .it__id { display:flex; align-items:baseline; gap:9px; flex-wrap:wrap; flex:1; min-width:0; }
+  .it__n { font-size:1.05rem; font-weight:700; letter-spacing:-.025em; }
+  .cond { font-size:.63rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--fg3); border:1px solid var(--hair); border-radius:999px; padding:3px 9px; white-space:nowrap; }
+  .it__base { display:flex; flex-direction:column; gap:2px; align-items:flex-end; text-align:right; }
+  .k { font-size:.62rem; font-weight:500; letter-spacing:.09em; text-transform:uppercase; color:var(--fg3); }
+  .v { font-size:1.05rem; font-weight:800; font-variant-numeric:tabular-nums; letter-spacing:-.035em; white-space:nowrap; }
+  .v i { font-style:normal; font-size:.62em; font-weight:700; }
+  .v--none { color:var(--fg3); font-weight:500; font-size:.88rem; }
+  .caret { color:var(--fg3); font-size:.8rem; flex:none; }
+
+  .it__meta { display:flex; gap:18px; flex-wrap:wrap; align-items:center; padding:12px 15px 14px; }
+  .m { display:flex; flex-direction:column; gap:2px; }
+  .m--push { margin-left:auto; }
+  .mv { font-size:.85rem; font-weight:600; font-variant-numeric:tabular-nums; }
+  .mv--dim { color:var(--fg2); }
+  .mv--none { color:var(--fg3); font-weight:500; }
+  .mv s { text-decoration:none; font-size:.78em; font-weight:500; color:var(--fg3); }
+  .cov { font-size:.72rem; font-weight:600; font-variant-numeric:tabular-nums; padding:5px 11px; border-radius:999px; border:1px solid var(--hair2); background:var(--glass2); white-space:nowrap; }
+  .cov--ok { color:var(--signal); border-color:color-mix(in oklab,var(--signal) 40%,transparent); }
+  .cov--thin { color:var(--fg2); border-style:dashed; }
+  .cov--void { color:var(--fg3); border-style:dashed; }
+
+  .pan { border-top:1px solid var(--hair2); padding:13px 15px 15px; }
+  .pan--hid { display:none; }
+  .pan__h { margin:0 0 11px; font-size:.75rem; color:var(--fg3); }
+  .pan__h--thin, .pan__h--void { color:var(--fg2); line-height:1.55; max-width:62ch; }
+
+  .lst { list-style:none; margin:0; padding:0; }
+  .lst li { padding:9px 0; border-bottom:1px solid var(--hair2); }
+  .lst li:last-child { border-bottom:0; }
+  .l1 { display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; }
+  .l1 b { font-size:0.88rem; font-weight:800; font-variant-numeric:tabular-nums; letter-spacing:-.03em; }
+  .l1 b s { text-decoration:none; font-size:.7em; font-weight:600; }
+  .lch { font-size:.7rem; color:var(--fg3); font-weight:600; }
+  .lt { font-size:.7rem; color:var(--fg3); font-weight:500; margin-left:auto; }
+  .lx { font-size:.62rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--amber); }
+  .lo b { color:var(--amber); }
+  .lv { font-family:var(--t); margin:5px 0 0; font-size:.78rem; line-height:1.55; color:var(--fg3); max-width:60ch; }
+
+  .pan__f { margin:11px 0 0; font-size:.75rem; color:var(--fg3); }
+  .pan__f--thin { color:var(--fg2); }
+  .pan__f a { color:var(--signal); font-weight:600; }
+
+  .acts { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+  .btn { font-size:.8125rem; font-weight:600; text-decoration:none; color:var(--fg); border:1px solid var(--hair); border-radius:9px; padding:10px 14px; min-height:44px; display:inline-flex; align-items:center; background:var(--glass2); }
+  .btn:hover { border-color:var(--fg3); }
+  .btn:focus-visible { outline:2px solid var(--signal); outline-offset:2px; }
+
+  .foot { padding:22px 2px 0; margin-top:8px; border-top:1px solid var(--hair2); }
+  .foot p { margin:0; font-size:.78rem; color:var(--fg2); }
+
+  @media (min-width:700px) {
+    .app { padding:0 20px 48px; }
+    .it__meta { gap:30px; }
+  }
+</style>
+
+</body>
+</html>

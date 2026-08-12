@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crawlers — Super Observation Console</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="app">
+
+  <header class="hd">
+    <div>
+      <h1>Crawlers</h1>
+      <p class="hd__s">Configuration here changes what live crawlers do against real accounts.</p>
+    </div>
+    <span class="stamp">5 channels · 1 blocked</span>
+  </header>
+
+  <p class="synth">Illustrative data — no listings ingested, no crawler connected.</p>
+
+  <!-- PENDING -->
+  <section class="pend" aria-labelledby="pend-h">
+    <div class="field" aria-hidden="true"><span class="wash wash--a" style="--x:0%;--w:56%"></span></div>
+    <div class="pend__g">
+      <div class="pend__hd">
+        <h2 id="pend-h">Staged changes</h2>
+        <span class="pend__c">3 not yet published</span>
+      </div>
+      <ul class="diff">
+        <li>
+          <span class="dc">đồ công nghệ cũ</span>
+          <span class="df">crawl interval</span>
+          <span class="dv"><s>15</s> <em>→</em> <b>12</b> min</span>
+        </li>
+        <li>
+          <span class="dc">đồ công nghệ cũ</span>
+          <span class="df">active hours</span>
+          <span class="dv"><s>06:00–22:00</s> <em>→</em> <b>08:00–23:00</b></span>
+        </li>
+        <li class="add">
+          <span class="dc">chotot.vn</span>
+          <span class="df">search term</span>
+          <span class="dv"><span class="plus">+</span> <b>“galaxy buds 4”</b></span>
+        </li>
+      </ul>
+      <p class="pend__n">Publishing sends this configuration to the crawlers. Until then nothing upstream has changed.</p>
+      <div class="pend__a">
+        <button type="button" class="btn btn--go">Review and publish</button>
+        <button type="button" class="btn">Discard all</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHANNEL: healthy, being edited -->
+  <section class="ch ch--edited" aria-labelledby="c1">
+    <div class="field" aria-hidden="true"><span class="band" style="--x:40%;--w:26%;--i:.9"></span></div>
+    <div class="ch__g">
+      <div class="ch__hd">
+        <div>
+          <h2 id="c1">đồ công nghệ cũ</h2>
+          <p class="cid">facebook_group / 4471</p>
+        </div>
+        <span class="stat stat--ok"><i></i>ok · 4m ago</span>
+      </div>
+
+      <div class="grid">
+        <div class="f f--dirty">
+          <label for="i1">Crawl interval</label>
+          <div class="inp">
+            <input id="i1" type="text" value="12" inputmode="numeric">
+            <span class="unit">min</span>
+          </div>
+          <p class="bnd">Bounds 5–60, enforced server-side. <span class="was">was 15</span></p>
+        </div>
+
+        <div class="f f--dirty">
+          <label for="i2">Active hours</label>
+          <div class="inp">
+            <input id="i2" type="text" value="08:00 – 23:00">
+          </div>
+          <p class="bnd">Max 18h/day. <span class="was">was 06:00–22:00</span></p>
+        </div>
+
+        <div class="f">
+          <label for="i3">Posts per pass</label>
+          <div class="inp">
+            <input id="i3" type="text" value="40" inputmode="numeric">
+          </div>
+          <p class="bnd">Bounds 10–100, enforced server-side.</p>
+        </div>
+
+        <div class="f">
+          <label for="i4">Revisit after</label>
+          <div class="inp">
+            <input id="i4" type="text" value="6" inputmode="numeric">
+            <span class="unit">h</span>
+          </div>
+          <p class="bnd">Bounds 1–48, enforced server-side.</p>
+        </div>
+      </div>
+
+      <div class="terms">
+        <p class="terms__k">Search terms</p>
+        <div class="tl">
+          <span class="tm">iphone 13</span>
+          <span class="tm">iphone 12</span>
+          <span class="tm">redmi note 13</span>
+          <button type="button" class="tm tm--add">+ Add term</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHANNEL: blocked -->
+  <section class="ch ch--block" aria-labelledby="c2">
+    <div class="field field--dead" aria-hidden="true"></div>
+    <div class="ch__g">
+      <div class="ch__hd">
+        <div>
+          <h2 id="c2">thanh lý đồ cũ HN</h2>
+          <p class="cid">facebook_group / 1039</p>
+        </div>
+        <span class="stat stat--block"><i></i>blocked · 3h 12m</span>
+      </div>
+
+      <div class="alert">
+        <p class="alert__h">Crawler reported blocked at 11:08</p>
+        <p class="alert__b">Scheduling has stopped. This channel will not resume on a timer — it stays stopped until you re-enable it deliberately. Resolve the account issue upstream first.</p>
+        <div class="alert__a">
+          <button type="button" class="btn btn--warn">Re-enable channel</button>
+          <button type="button" class="btn">View block report</button>
+        </div>
+      </div>
+
+      <div class="grid grid--locked" role="group" aria-label="Configuration locked while blocked">
+        <div class="f"><label>Crawl interval</label><div class="inp inp--off"><input type="text" value="15" disabled><span class="unit">min</span></div><p class="bnd">Locked while blocked.</p></div>
+        <div class="f"><label>Active hours</label><div class="inp inp--off"><input type="text" value="06:00 – 22:00" disabled></div><p class="bnd">Locked while blocked.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHANNEL: stale -->
+  <section class="ch" aria-labelledby="c3">
+    <div class="field" aria-hidden="true"><span class="band" style="--x:52%;--w:10%;--i:.3"></span></div>
+    <div class="ch__g">
+      <div class="ch__hd">
+        <div>
+          <h2 id="c3">marketplace</h2>
+          <p class="cid">facebook_marketplace</p>
+        </div>
+        <span class="stat stat--stale"><i></i>stale · 1h 40m</span>
+      </div>
+      <p class="note">Producing, but well below its usual volume. Last 14 days show a steady decline. Not blocked — no report received.</p>
+      <div class="grid">
+        <div class="f">
+          <label for="i5">Crawl interval</label>
+          <div class="inp"><input id="i5" type="text" value="20" inputmode="numeric"><span class="unit">min</span></div>
+          <p class="bnd">Bounds 5–60, enforced server-side.</p>
+        </div>
+        <div class="f f--bad">
+          <label for="i6">Posts per pass</label>
+          <div class="inp inp--bad"><input id="i6" type="text" value="140" inputmode="numeric"></div>
+          <p class="bnd bnd--bad">Above the maximum of 100. This value will be rejected on publish.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p>Rate and interval bounds are enforced on the server, not in this form. A careless value costs an account, not a page load.</p>
+  </footer>
+</div>
+
+<style>
+  :root {
+    --void:#070B10; --deep:#0B1119;
+    --glass:rgba(255,255,255,.05); --glass2:rgba(255,255,255,.08);
+    --hair:rgba(255,255,255,.13); --hair2:rgba(255,255,255,.065);
+    --fg:#EAF1F6; --fg2:#9AAEBD; --fg3:#8CA0AD;
+    --signal:#38D6E0; --ember:#FF7A45; --amber:#F2B33D; --ok:#54E39B;
+    --d: Manrope, ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --t: "Be Vietnam Pro", ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --void:#EDF1F5; --deep:#E3E9EF;
+      --glass:rgba(255,255,255,.66); --glass2:rgba(255,255,255,.86);
+      --hair:rgba(10,25,40,.15); --hair2:rgba(10,25,40,.075);
+      --fg:#0C1821; --fg2:#3D5568; --fg3:#4C6072;
+      --signal:#0A6E78; --ember:#A83505; --amber:#7A5608; --ok:#11784F;
+    }
+  }
+  :root[data-theme="dark"] {
+    --void:#070B10; --deep:#0B1119;
+    --glass:rgba(255,255,255,.05); --glass2:rgba(255,255,255,.08);
+    --hair:rgba(255,255,255,.13); --hair2:rgba(255,255,255,.065);
+    --fg:#EAF1F6; --fg2:#9AAEBD; --fg3:#8CA0AD;
+    --signal:#38D6E0; --ember:#FF7A45; --amber:#F2B33D; --ok:#54E39B;
+  }
+  :root[data-theme="light"] {
+    --void:#EDF1F5; --deep:#E3E9EF;
+    --glass:rgba(255,255,255,.66); --glass2:rgba(255,255,255,.86);
+    --hair:rgba(10,25,40,.15); --hair2:rgba(10,25,40,.075);
+    --fg:#0C1821; --fg2:#3D5568; --fg3:#4C6072;
+    --signal:#0A6E78; --ember:#A83505; --amber:#7A5608; --ok:#11784F;
+  }
+
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--void); color:var(--fg); font-family:var(--d); font-size:0.82rem; line-height:1.5; -webkit-font-smoothing:antialiased; }
+  .app { max-width:860px; margin:0 auto; padding:0 14px 44px; }
+
+  .hd { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; flex-wrap:wrap; padding:24px 2px 8px; }
+  .hd h1 { margin:0; font-weight:800; font-size:clamp(1.5rem,6vw,1.9rem); letter-spacing:-.04em; text-wrap:balance; }
+  .hd__s { margin:5px 0 0; font-size:.8125rem; color:var(--fg2); max-width:52ch; }
+  .stamp { font-size:.72rem; color:var(--fg3); font-variant-numeric:tabular-nums; padding-top:6px; }
+  .synth { margin:0 2px 16px; font-size:.7rem; color:var(--fg3); }
+
+  .field { position:absolute; inset:0; overflow:hidden; }
+  .wash { position:absolute; top:0; bottom:0; left:var(--x); width:var(--w); background:linear-gradient(90deg,transparent,color-mix(in oklab,var(--signal) 26%,transparent),transparent); filter:blur(13px); }
+  .wash--a { background:linear-gradient(90deg,transparent,color-mix(in oklab,var(--amber) 30%,transparent),transparent); }
+  .band { position:absolute; top:0; bottom:0; left:var(--x); width:var(--w); background:linear-gradient(90deg,transparent,color-mix(in oklab,var(--signal) calc(var(--i)*66%),transparent),transparent); filter:blur(14px); }
+  .field--dead { background:#000; }
+  @media (prefers-color-scheme: light) { .field--dead { background:#CCD6DE; } }
+  :root[data-theme="light"] .field--dead { background:#CCD6DE; }
+  :root[data-theme="dark"] .field--dead { background:#000; }
+
+  /* staged changes */
+  .pend { position:relative; border-radius:16px; overflow:hidden; background:var(--deep); border:1.5px solid color-mix(in oklab,var(--amber) 46%,transparent); margin-bottom:16px; }
+  .pend__g { position:relative; background:var(--glass); backdrop-filter:blur(24px) saturate(140%); -webkit-backdrop-filter:blur(24px) saturate(140%); padding:16px; }
+  .pend__hd { display:flex; align-items:baseline; justify-content:space-between; gap:12px; padding-bottom:12px; border-bottom:1px solid var(--hair2); }
+  .pend__hd h2 { margin:0; font-size:.72rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--amber); }
+  .pend__c { font-size:.72rem; font-weight:600; color:var(--fg3); font-variant-numeric:tabular-nums; }
+  .diff { list-style:none; margin:0; padding:0; }
+  .diff li { display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; padding:10px 0; border-bottom:1px solid var(--hair2); }
+  .diff li:last-child { border-bottom:0; }
+  .dc { font-size:.78rem; font-weight:700; min-width:132px; }
+  .df { font-size:.72rem; color:var(--fg3); font-weight:600; letter-spacing:.05em; text-transform:uppercase; }
+  .dv { margin-left:auto; font-size:.85rem; font-weight:600; font-variant-numeric:tabular-nums; display:flex; align-items:baseline; gap:7px; }
+  .dv s { text-decoration:line-through; color:var(--fg3); font-weight:500; }
+  .dv em { font-style:normal; color:var(--fg3); }
+  .dv b { font-weight:800; }
+  .plus { color:var(--ok); font-weight:800; }
+  .pend__n { margin:13px 0 0; font-size:.78rem; color:var(--fg2); line-height:1.55; max-width:60ch; }
+  .pend__a { display:flex; gap:9px; flex-wrap:wrap; margin-top:14px; }
+
+  .btn { font-family:inherit; font-size:.85rem; font-weight:700; border-radius:9px; padding:12px 18px; min-height:48px; cursor:pointer; border:1px solid var(--hair); background:var(--glass2); color:var(--fg); }
+  .btn:hover { border-color:var(--fg3); }
+  .btn:focus-visible { outline:2px solid var(--signal); outline-offset:2px; }
+  .btn--go { background:var(--fg); color:var(--void); border-color:var(--fg); }
+  .btn--warn { background:transparent; color:var(--ember); border-color:color-mix(in oklab,var(--ember) 52%,transparent); }
+
+  /* channels */
+  .ch { position:relative; border-radius:16px; overflow:hidden; background:var(--deep); border:1px solid var(--hair2); margin-bottom:12px; }
+  .ch--edited { border-color:color-mix(in oklab,var(--amber) 34%,transparent); }
+  .ch--block { border-color:color-mix(in oklab,var(--ember) 42%,transparent); }
+  .ch__g { position:relative; background:var(--glass); backdrop-filter:blur(24px) saturate(140%); -webkit-backdrop-filter:blur(24px) saturate(140%); padding:16px; }
+  .ch__hd { display:flex; align-items:flex-start; justify-content:space-between; gap:14px; flex-wrap:wrap; padding-bottom:14px; border-bottom:1px solid var(--hair2); margin-bottom:15px; }
+  .ch__hd h2 { margin:0; font-size:1.05rem; font-weight:700; letter-spacing:-.025em; }
+  .cid { margin:3px 0 0; font-size:.7rem; color:var(--fg3); font-weight:500; }
+  .stat { display:inline-flex; align-items:center; gap:7px; font-size:.72rem; font-weight:700; padding:6px 12px; border-radius:999px; border:1px solid var(--hair); white-space:nowrap; }
+  .stat i { width:6px; height:6px; border-radius:50%; flex:none; }
+  .stat--ok { color:var(--ok); border-color:color-mix(in oklab,var(--ok) 40%,transparent); }
+  .stat--ok i { background:var(--ok); }
+  .stat--block { color:var(--ember); border-color:color-mix(in oklab,var(--ember) 55%,transparent); }
+  .stat--block i { background:var(--ember); }
+  .stat--stale { color:var(--amber); border-color:color-mix(in oklab,var(--amber) 45%,transparent); }
+  .stat--stale i { background:var(--amber); }
+
+  .note { font-family:var(--t); margin:0 0 15px; font-size:.8rem; color:var(--fg2); line-height:1.55; max-width:62ch; }
+
+  .grid { display:grid; grid-template-columns:1fr; gap:14px; }
+  .f { display:flex; flex-direction:column; gap:6px; }
+  .f label { font-size:0.72rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--fg3); }
+  .inp { display:flex; align-items:center; gap:8px; background:var(--glass2); border:1px solid var(--hair); border-radius:9px; padding:0 12px; }
+  .inp input { flex:1; min-width:0; font-family:inherit; font-size:0.88rem; font-weight:600; font-variant-numeric:tabular-nums; color:var(--fg); background:transparent; border:0; padding:12px 0; min-height:48px; }
+  .inp input:focus { outline:none; }
+  .inp:focus-within { outline:2px solid var(--signal); outline-offset:1px; }
+  .unit { font-size:.78rem; color:var(--fg3); font-weight:600; flex:none; }
+  .f--dirty .inp { border-color:color-mix(in oklab,var(--amber) 50%,transparent); }
+  .inp--off { opacity:.5; }
+  .inp--off input { cursor:not-allowed; }
+  .inp--bad { border-color:color-mix(in oklab,var(--ember) 60%,transparent); }
+  .bnd { margin:0; font-size:.71rem; color:var(--fg3); line-height:1.45; }
+  .bnd--bad { color:var(--ember); font-weight:600; }
+  .was { color:var(--amber); font-weight:600; }
+  .grid--locked { opacity:.72; margin-top:15px; }
+
+  .terms { margin-top:16px; padding-top:14px; border-top:1px solid var(--hair2); }
+  .terms__k { margin:0 0 9px; font-size:0.72rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--fg3); }
+  .tl { display:flex; gap:7px; flex-wrap:wrap; }
+  .tm { font-family:inherit; font-size:.78rem; font-weight:600; color:var(--fg2); background:var(--glass2); border:1px solid var(--hair); border-radius:999px; padding:8px 13px; min-height:40px; display:inline-flex; align-items:center; }
+  .tm--add { cursor:pointer; color:var(--signal); border-style:dashed; border-color:color-mix(in oklab,var(--signal) 40%,transparent); background:transparent; }
+  .tm--add:focus-visible { outline:2px solid var(--signal); outline-offset:2px; }
+
+  .alert { background:color-mix(in oklab,var(--ember) 9%,transparent); border:1px solid color-mix(in oklab,var(--ember) 34%,transparent); border-radius:9px; padding:14px; margin-bottom:15px; }
+  .alert__h { margin:0 0 7px; font-size:.85rem; font-weight:700; color:var(--ember); }
+  .alert__b { margin:0; font-size:.8rem; color:var(--fg2); line-height:1.55; max-width:62ch; }
+  .alert__a { display:flex; gap:9px; flex-wrap:wrap; margin-top:13px; }
+
+  .foot { padding:20px 2px 0; margin-top:8px; border-top:1px solid var(--hair2); }
+  .foot p { margin:0; font-size:.78rem; color:var(--fg2); max-width:64ch; }
+
+  @media (min-width:640px) {
+    .app { padding:0 20px 48px; }
+    .grid { grid-template-columns:repeat(2,1fr); gap:16px 20px; }
+  }
+</style>
+
+</body>
+</html>

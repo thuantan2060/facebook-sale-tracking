@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skill library — Super Observation Console</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="app">
+
+  <header class="hd">
+    <div>
+      <h1>Skill library</h1>
+      <p class="hd__s">Instruction bundles the console publishes to crawler extractors. Agent skill format: a folder of files, versioned on publish.</p>
+    </div>
+    <button type="button" class="b b--go">+ New skill</button>
+  </header>
+
+  <p class="synth">Illustrative data — no listings ingested, no crawler connected.</p>
+
+  <div class="warn">
+    <p class="warn__h">These are executable instructions</p>
+    <p class="warn__b">A published skill is read and acted on by an extraction model running against real listings. A skill that tells the model to guess will produce invented data on every listing from every channel that uses it.</p>
+  </div>
+
+  <div class="split">
+
+    <!-- library -->
+    <section class="lib" aria-label="Skills">
+      <ul class="lt">
+        <li><button type="button" class="li li--on">
+          <span class="li__n">vietnamese-price-notation</span>
+          <span class="li__m"><s>v4</s><span class="use">3 channels</span></span>
+        </button></li>
+        <li><button type="button" class="li">
+          <span class="li__n">condition-vocabulary-vn</span>
+          <span class="li__m"><s>v2</s><span class="use">4 channels</span></span>
+        </button></li>
+        <li><button type="button" class="li">
+          <span class="li__n">phone-model-disambiguation</span>
+          <span class="li__m"><s>v7</s><span class="use">2 channels</span></span>
+        </button></li>
+        <li><button type="button" class="li">
+          <span class="li__n">bundle-listing-detection</span>
+          <span class="li__m"><s>v1</s><span class="use use--none">unused</span></span>
+        </button></li>
+        <li><button type="button" class="li li--draft">
+          <span class="li__n">seller-shop-signals</span>
+          <span class="li__m"><s>draft</s><span class="use use--none">unpublished</span></span>
+        </button></li>
+      </ul>
+    </section>
+
+    <!-- detail -->
+    <section class="det" aria-label="vietnamese-price-notation">
+      <div class="field" aria-hidden="true"><span class="band" style="--x:36%;--w:28%;--i:.7"></span></div>
+      <div class="det__g">
+
+        <div class="det__hd">
+          <div>
+            <h2>vietnamese-price-notation</h2>
+            <p class="det__d">Parsing Vietnamese price shorthand into an integer amount.</p>
+          </div>
+          <span class="ver">v4 <s>published 28 Jul</s></span>
+        </div>
+
+        <div class="tt">
+          <button type="button" class="tt__b tt__b--on">Files <s>5</s></button>
+          <button type="button" class="tt__b">Used by <s>3</s></button>
+          <button type="button" class="tt__b">History <s>4</s></button>
+        </div>
+
+        <div class="tree">
+          <div class="tree__l">
+            <p class="tree__k">Files</p>
+            <ul class="fl">
+              <li><button type="button" class="fi fi--on"><span class="fi__i" aria-hidden="true">▸</span>SKILL.md<s>1.2 kB</s></button></li>
+              <li class="fold"><span class="fd" aria-hidden="true">references/</span></li>
+              <li><button type="button" class="fi fi--in">shorthand.md<s>3.4 kB</s></button></li>
+              <li><button type="button" class="fi fi--in">regional-terms.md<s>2.1 kB</s></button></li>
+              <li class="fold"><span class="fd" aria-hidden="true">examples/</span></li>
+              <li><button type="button" class="fi fi--in">listings.jsonl<s>18 kB</s></button></li>
+              <li><button type="button" class="fi fi--in">edge-cases.jsonl<s>4.7 kB</s></button></li>
+              <li><button type="button" class="fi fi--add">+ Add file</button></li>
+            </ul>
+          </div>
+
+          <div class="tree__r">
+            <div class="ed__hd">
+              <code class="ed__p">SKILL.md</code>
+              <div class="ed__r">
+                <div class="seg" role="group" aria-label="Editor view">
+                  <button type="button" class="sg sg--on" data-view="src">Source</button>
+                  <button type="button" class="sg" data-view="prev">Preview</button>
+                  <button type="button" class="sg" data-view="both">Both</button>
+                </div>
+                <span class="ed__v">valid</span>
+              </div>
+            </div>
+
+            <div class="edw" data-mode="src">
+
+              <pre class="ed ed--src"><code><span class="m-fm">---
+<span class="m-key">name</span>: vietnamese-price-notation
+<span class="m-key">description</span>: Parse Vietnamese price shorthand into an
+  integer amount in VND minor units. Use when a listing
+  states a price in any abbreviated or spoken form.
+---</span>
+
+<span class="m-h1"># Vietnamese price notation</span>
+
+Sellers write prices in several forms. Parse to an
+integer; <span class="m-em">never round, never estimate</span>.
+
+<span class="m-tb">| Written        | Amount    |
+|----------------|-----------|
+| <span class="m-code">`3tr5`</span>         | 3.500.000 |
+| <span class="m-code">`3tr`</span>          | 3.000.000 |
+| <span class="m-code">`3.500.000`</span>    | 3.500.000 |
+| <span class="m-code">`3,5 triệu`</span>    | 3.500.000 |
+| <span class="m-code">`3500k`</span>        | 3.500.000 |
+| <span class="m-code">`3 triệu rưỡi`</span> | 3.500.000 |</span>
+
+<span class="m-code">`rưỡi`</span> means half of the preceding unit.
+
+<span class="m-h2">## When no price is stated</span>
+
+Return no amount. Do not infer one from the item type,
+from a comparable listing, or from a range. A missing
+price is a recorded outcome, not a gap to fill.
+
+<span class="m-h2">## When several prices appear</span>
+
+Take the one attached to the item being sold. Ignore a
+price named for comparison (<span class="m-code">`giá gốc 8tr`</span>), a price for
+a different item, and any figure that is a phone number.
+
+See <span class="m-code">`references/shorthand.md`</span> for the full table and
+<span class="m-code">`examples/edge-cases.jsonl`</span> for the cases that have
+been observed to fail.</code></pre>
+
+              <div class="ed ed--prev">
+                <dl class="fm">
+                  <div><dt>name</dt><dd>vietnamese-price-notation</dd></div>
+                  <div><dt>description</dt><dd>Parse Vietnamese price shorthand into an integer amount in VND minor units. Use when a listing states a price in any abbreviated or spoken form.</dd></div>
+                </dl>
+
+                <h1>Vietnamese price notation</h1>
+                <p>Sellers write prices in several forms. Parse to an integer; <em>never round, never estimate</em>.</p>
+
+                <div class="tw2">
+                  <table>
+                    <thead><tr><th>Written</th><th>Amount</th></tr></thead>
+                    <tbody>
+                      <tr><td><code>3tr5</code></td><td>3.500.000</td></tr>
+                      <tr><td><code>3tr</code></td><td>3.000.000</td></tr>
+                      <tr><td><code>3.500.000</code></td><td>3.500.000</td></tr>
+                      <tr><td lang="vi"><code>3,5 triệu</code></td><td>3.500.000</td></tr>
+                      <tr><td><code>3500k</code></td><td>3.500.000</td></tr>
+                      <tr><td lang="vi"><code>3 triệu rưỡi</code></td><td>3.500.000</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <p><code lang="vi">rưỡi</code> means half of the preceding unit.</p>
+
+                <h2>When no price is stated</h2>
+                <p>Return no amount. Do not infer one from the item type, from a comparable listing, or from a range. A missing price is a recorded outcome, not a gap to fill.</p>
+
+                <h2>When several prices appear</h2>
+                <p>Take the one attached to the item being sold. Ignore a price named for comparison (<code lang="vi">giá gốc 8tr</code>), a price for a different item, and any figure that is a phone number.</p>
+
+                <p>See <code>references/shorthand.md</code> for the full table and <code>examples/edge-cases.jsonl</code> for the cases that have been observed to fail.</p>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <div class="det__ft">
+          <span class="ftn">Editing creates v5 on publish. v4 stays attached to every listing extracted under it.</span>
+          <div class="fta">
+            <button type="button" class="b">Validate</button>
+            <button type="button" class="b b--go">Publish v5</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </div>
+
+  <!-- draft with a validation failure -->
+  <section class="inv" aria-labelledby="inv-h">
+    <div class="inv__hd">
+      <h2 id="inv-h">seller-shop-signals</h2>
+      <span class="inv__t">draft · cannot publish</span>
+    </div>
+    <ul class="il">
+      <li><span class="ik">SKILL.md</span><span class="iv">Frontmatter missing <b>description</b>. The extractor uses it to decide when the skill applies.</span></li>
+      <li><span class="ik">line 14</span><span class="iv">“If unsure, mark the seller as a shop” instructs the model to guess. Shop status excludes a listing from every baseline, so a guess here silently drops real comparables.</span></li>
+    </ul>
+  </section>
+
+  <footer class="foot">
+    <p>A skill is attached to a listing by version. Editing a published skill never changes what an earlier extraction meant.</p>
+  </footer>
+</div>
+
+<style>
+  :root {
+    --void:#070B10; --deep:#0B1119;
+    --glass:rgba(255,255,255,.05); --glass2:rgba(255,255,255,.08);
+    --hair:rgba(255,255,255,.13); --hair2:rgba(255,255,255,.065);
+    --fg:#EAF1F6; --fg2:#9AAEBD; --fg3:#8CA0AD;
+    --signal:#38D6E0; --ember:#FF7A45; --amber:#F2B33D; --ok:#54E39B;
+    --d: Manrope, ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --t: "Be Vietnam Pro", ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --void:#EDF1F5; --deep:#E3E9EF;
+      --glass:rgba(255,255,255,.66); --glass2:rgba(255,255,255,.86);
+      --hair:rgba(10,25,40,.15); --hair2:rgba(10,25,40,.075);
+      --fg:#0C1821; --fg2:#3D5568; --fg3:#4C6072;
+      --signal:#0A6E78; --ember:#A83505; --amber:#7A5608; --ok:#0E6A46;
+    }
+  }
+  :root[data-theme="dark"] {
+    --void:#070B10; --deep:#0B1119;
+    --glass:rgba(255,255,255,.05); --glass2:rgba(255,255,255,.08);
+    --hair:rgba(255,255,255,.13); --hair2:rgba(255,255,255,.065);
+    --fg:#EAF1F6; --fg2:#9AAEBD; --fg3:#8CA0AD;
+    --signal:#38D6E0; --ember:#FF7A45; --amber:#F2B33D; --ok:#54E39B;
+  }
+  :root[data-theme="light"] {
+    --void:#EDF1F5; --deep:#E3E9EF;
+    --glass:rgba(255,255,255,.66); --glass2:rgba(255,255,255,.86);
+    --hair:rgba(10,25,40,.15); --hair2:rgba(10,25,40,.075);
+    --fg:#0C1821; --fg2:#3D5568; --fg3:#4C6072;
+    --signal:#0A6E78; --ember:#A83505; --amber:#7A5608; --ok:#0E6A46;
+  }
+
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--void); color:var(--fg); font-family:var(--d); font-size:0.82rem; line-height:1.5; -webkit-font-smoothing:antialiased; }
+  .app { max-width:1320px; margin:0 auto; padding:0 14px 44px; }
+
+  .hd { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; flex-wrap:wrap; padding:24px 2px 8px; }
+  .hd h1 { margin:0; font-weight:800; font-size:clamp(1.5rem,6vw,1.9rem); letter-spacing:-.04em; }
+  .hd__s { margin:5px 0 0; font-size:.82rem; color:var(--fg2); max-width:60ch; font-family:var(--t); }
+  .synth { margin:0 2px 14px; font-size:.72rem; color:var(--fg3); }
+
+  .field { position:absolute; inset:0; overflow:hidden; }
+  .band { position:absolute; top:0; bottom:0; left:var(--x); width:var(--w); background:linear-gradient(90deg,transparent,color-mix(in oklab,var(--signal) calc(var(--i)*60%),transparent),transparent); filter:blur(14px); }
+
+  .warn { background:color-mix(in oklab,var(--amber) 9%,var(--deep)); border:1px solid color-mix(in oklab,var(--amber) 38%,transparent); border-radius:14px; padding:14px 15px; margin-bottom:14px; }
+  .warn__h { margin:0 0 6px; font-size:.7rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--amber); }
+  .warn__b { margin:0; font-size:.82rem; line-height:1.55; color:var(--fg2); max-width:76ch; font-family:var(--t); }
+
+  .split { display:grid; grid-template-columns:1fr; gap:12px; }
+
+  .lib { background:var(--deep); border:1px solid var(--hair2); border-radius:14px; padding:11px; }
+  .lt { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:2px; }
+  .li { width:100%; display:flex; align-items:center; gap:10px; font-family:inherit; font-size:.84rem; font-weight:600; color:var(--fg2); background:transparent; border:0; border-radius:8px; padding:11px 11px; min-height:48px; cursor:pointer; text-align:left; }
+  .li:hover { background:var(--glass2); color:var(--fg); }
+  .li:focus-visible { outline:2px solid var(--signal); outline-offset:-2px; }
+  .li--on { background:var(--glass2); color:var(--fg); font-weight:700; }
+  .li--draft { color:var(--amber); }
+  .li__n { flex:1; min-width:0; font-family:var(--mono); font-size:.8rem; }
+  .li__m { display:flex; align-items:center; gap:9px; flex:none; }
+  .li__m s { text-decoration:none; font-size:.75rem; font-weight:700; color:var(--signal); font-variant-numeric:tabular-nums; }
+  .li--draft .li__m s { color:var(--amber); }
+  .use { font-size:.72rem; color:var(--fg3); font-weight:500; }
+  .use--none { font-style:italic; }
+
+  .det { position:relative; background:var(--deep); border:1px solid var(--hair2); border-radius:14px; overflow:hidden; }
+  .det__g { position:relative; background:var(--glass); backdrop-filter:blur(24px) saturate(140%); -webkit-backdrop-filter:blur(24px) saturate(140%); padding:16px; }
+  .det__hd { display:flex; align-items:flex-start; justify-content:space-between; gap:14px; flex-wrap:wrap; padding-bottom:13px; border-bottom:1px solid var(--hair2); }
+  .det__hd h2 { margin:0; font-size:1.05rem; font-weight:700; letter-spacing:-.025em; font-family:var(--mono); }
+  .det__d { margin:5px 0 0; font-size:.8rem; color:var(--fg2); font-family:var(--t); }
+  .ver { font-size:.78rem; font-weight:700; color:var(--signal); font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .ver s { text-decoration:none; font-weight:500; color:var(--fg3); font-size:.9em; }
+
+  .tt { display:flex; gap:6px; flex-wrap:wrap; margin:13px 0; }
+  .tt__b { font-family:inherit; font-size:.75rem; font-weight:600; color:var(--fg2); background:transparent; border:1px solid var(--hair2); border-radius:8px; padding:8px 12px; min-height:40px; cursor:pointer; }
+  .tt__b s { text-decoration:none; color:var(--fg3); font-weight:500; margin-left:4px; }
+  .tt__b:hover { border-color:var(--fg3); }
+  .tt__b:focus-visible { outline:2px solid var(--signal); outline-offset:2px; }
+  .tt__b--on { background:var(--glass2); color:var(--fg); border-color:var(--hair); }
+
+  .tree { display:grid; grid-template-columns:1fr; gap:12px; }
+  .tree__k { margin:0 0 8px; font-size:.65rem; font-weight:700; letter-spacing:.11em; text-transform:uppercase; color:var(--fg3); }
+  .fl { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:1px; }
+  .fi { width:100%; display:flex; align-items:center; gap:8px; font-family:var(--mono); font-size:.76rem; font-weight:500; color:var(--fg2); background:transparent; border:0; border-radius:8px; padding:8px 9px; min-height:38px; cursor:pointer; text-align:left; }
+  .fi:hover { background:var(--glass2); color:var(--fg); }
+  .fi:focus-visible { outline:2px solid var(--signal); outline-offset:-2px; }
+  .fi--on { background:var(--glass2); color:var(--fg); font-weight:700; }
+  .fi--in { padding-left:22px; }
+  .fi s { text-decoration:none; margin-left:auto; font-size:0.72rem; color:var(--fg3); font-variant-numeric:tabular-nums; }
+  .fi__i { color:var(--fg3); font-size:.65rem; }
+  .fold { padding:7px 9px 3px; }
+  .fd { font-family:var(--mono); font-size:.72rem; color:var(--fg3); font-weight:600; }
+  .fi--add { color:var(--signal); border:1px dashed color-mix(in oklab,var(--signal) 38%,transparent); margin-top:5px; justify-content:center; }
+
+  .ed__hd { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:8px; flex-wrap:wrap; }
+  .ed__p { font-family:var(--mono); font-size:0.72rem; color:var(--fg2); font-weight:600; }
+  .ed__r { display:flex; align-items:center; gap:10px; }
+  .ed__v { font-size:0.63rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--ok); border:1px solid color-mix(in oklab,var(--ok) 40%,transparent); border-radius:999px; padding:3px 9px; }
+
+  .seg { display:flex; border:1px solid var(--hair); border-radius:8px; overflow:hidden; }
+  .sg { font-family:var(--d); font-size:0.72rem; font-weight:600; color:var(--fg2); background:transparent; border:0; border-right:1px solid var(--hair); padding:8px 11px; min-height:36px; cursor:pointer; }
+  .sg:last-child { border-right:0; }
+  .sg:hover { background:var(--glass2); color:var(--fg); }
+  .sg:focus-visible { outline:2px solid var(--signal); outline-offset:-2px; }
+  .sg--on { background:var(--fg); color:var(--void); }
+
+  .edw { display:grid; grid-template-columns:1fr; gap:9px; }
+  .edw[data-mode="src"] .ed--prev { display:none; }
+  .edw[data-mode="prev"] .ed--src { display:none; }
+
+  .ed { margin:0; padding:14px; background:var(--glass2); border:1px solid var(--hair2); border-radius:8px; overflow-x:auto; max-height:430px; overflow-y:auto; }
+  .ed--src code { font-family:var(--mono); font-size:0.72rem; line-height:1.62; color:var(--fg2); white-space:pre-wrap; overflow-wrap:anywhere; }
+  .ed--src .m-tb { white-space:pre; display:block; overflow-x:auto; }
+
+  .m-fm { color:var(--fg3); }
+  .m-key { color:var(--signal); font-weight:600; }
+  .m-h1, .m-h2 { color:var(--fg); font-weight:700; }
+  .m-code { color:var(--amber); }
+  .m-em { color:var(--fg); font-style:italic; }
+  .m-tb { color:var(--fg3); }
+
+  .ed--prev { font-family:var(--t); font-size:0.82rem; line-height:1.65; color:var(--fg2); }
+  .ed--prev h1 { margin:0 0 10px; font-family:var(--d); font-size:1.05rem; font-weight:700; letter-spacing:-.025em; color:var(--fg); }
+  .ed--prev h2 { margin:20px 0 8px; font-family:var(--d); font-size:0.88rem; font-weight:700; letter-spacing:-.02em; color:var(--fg); }
+  .ed--prev p { margin:0 0 12px; max-width:64ch; }
+  .ed--prev em { color:var(--fg); font-style:italic; }
+  .ed--prev code { font-family:var(--mono); font-size:.92em; color:var(--fg); background:var(--glass2); border:1px solid var(--hair2); border-radius:2px; padding:1px 5px; }
+  .fm { margin:0 0 16px; padding:11px 12px; background:var(--glass2); border:1px solid var(--hair2); border-radius:8px; display:flex; flex-direction:column; gap:7px; }
+  .fm div { display:flex; gap:10px; align-items:baseline; }
+  .fm dt { font-family:var(--mono); font-size:0.72rem; font-weight:700; color:var(--signal); min-width:82px; flex:none; }
+  .fm dd { margin:0; font-size:0.78rem; color:var(--fg2); }
+  .tw2 { overflow-x:auto; margin:0 0 12px; }
+  .ed--prev table { border-collapse:collapse; font-family:var(--d); }
+  .ed--prev th { text-align:left; padding:7px 14px 7px 0; font-size:0.72rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--fg3); border-bottom:1px solid var(--hair); }
+  .ed--prev td { padding:6px 14px 6px 0; font-size:0.78rem; font-variant-numeric:tabular-nums; border-bottom:1px solid var(--hair2); }
+  .ed--prev tr:last-child td { border-bottom:0; }
+
+  .det__ft { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:14px; padding-top:13px; border-top:1px solid var(--hair2); }
+  .ftn { font-size:.75rem; color:var(--fg3); max-width:52ch; line-height:1.5; }
+  .fta { display:flex; gap:8px; }
+
+  .b { font-family:inherit; font-size:.79rem; font-weight:600; color:var(--fg); background:var(--glass2); border:1px solid var(--hair); border-radius:8px; padding:10px 14px; min-height:44px; cursor:pointer; }
+  .b:hover { border-color:var(--fg3); }
+  .b:focus-visible { outline:2px solid var(--signal); outline-offset:2px; }
+  .b--go { background:var(--fg); color:var(--void); border-color:var(--fg); }
+
+  .inv { background:color-mix(in oklab,var(--ember) 7%,var(--deep)); border:1px solid color-mix(in oklab,var(--ember) 36%,transparent); border-radius:14px; padding:15px; margin-top:14px; }
+  .inv__hd { display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap; padding-bottom:11px; border-bottom:1px solid var(--hair2); }
+  .inv__hd h2 { margin:0; font-size:0.88rem; font-weight:700; font-family:var(--mono); }
+  .inv__t { font-size:0.72rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--ember); }
+  .il { list-style:none; margin:0; padding:0; }
+  .il li { display:flex; gap:12px; flex-wrap:wrap; padding:10px 0; border-bottom:1px solid var(--hair2); }
+  .il li:last-child { border-bottom:0; }
+  .ik { font-family:var(--mono); font-size:.75rem; font-weight:700; color:var(--ember); min-width:74px; }
+  .iv { font-size:.81rem; line-height:1.55; color:var(--fg2); flex:1; min-width:240px; max-width:72ch; font-family:var(--t); }
+  .iv b { color:var(--fg); font-family:var(--mono); font-weight:700; font-size:.95em; }
+
+  .foot { padding:20px 2px 0; margin-top:14px; border-top:1px solid var(--hair2); }
+  .foot p { margin:0; font-size:.78rem; color:var(--fg2); max-width:70ch; font-family:var(--t); }
+
+  @media (min-width:1240px) {
+    .edw[data-mode="both"] { grid-template-columns:1fr 1fr; gap:10px; }
+  }
+
+  @media (min-width:900px) {
+    .app { padding:0 20px 48px; }
+    .split { grid-template-columns:224px 1fr; align-items:start; }
+    .tree { grid-template-columns:172px 1fr; gap:14px; }
+  }
+</style>
+<script>
+(function () {
+  var wrap = document.querySelector('.edw');
+  var seg  = document.querySelector('.seg');
+  if (!wrap || !seg) return;
+  seg.addEventListener('click', function (e) {
+    var b = e.target.closest('.sg');
+    if (!b) return;
+    seg.querySelectorAll('.sg').forEach(function (x) {
+      var on = x === b;
+      x.classList.toggle('sg--on', on);
+      x.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    wrap.dataset.mode = b.dataset.view;
+  });
+  seg.querySelectorAll('.sg').forEach(function (x) {
+    x.setAttribute('aria-pressed', x.classList.contains('sg--on') ? 'true' : 'false');
+  });
+})();
+</script>
+</body>
+</html>

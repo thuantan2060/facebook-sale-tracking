@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operations — Super Observation Console</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<!--
+THESIS: An operations console where evidence is light: every volume, rate, and channel is lit in proportion to what actually came back, so a channel that quietly stopped and a sample too thin to trust are both visible before a number is read. Refuses the KPI-tile dashboard where a dead channel and a healthy one wear the same card.
+OWN-WORLD: Deep slate ground, luminous data fields behind frosted glass. Manrope figures, Be Vietnam Pro for Vietnamese. Signal cyan = flowing, ember = attention, amber = stale, void black = nothing observed.
+STORY: The operator opens the console at a desk, reads the strip to know if anything is wrong, checks the trends to see whether it is getting worse, scans the channel table to find which channel, then drops into the pipeline to see where volume is being lost.
+FIRST VIEWPORT: Status strip across the top. Trend charts below it, so direction of travel is read before per-channel detail. Channel table under that, one row per channel with health, last crawl, ingest, extraction and failures. Pipeline drop-off and recent extractions last.
+FORM: Ground-penetrating radar, candidate 7, seed key ae3c89aa. Desktop-only by decision.
+FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
+-->
+
+<div class="app">
+
+  <header class="hd">
+    <div>
+      <h1>Operations</h1>
+      <p>Crawler channels, ingest pipeline, extraction quality.</p>
+    </div>
+    <div class="hd__r">
+      <span class="stamp">01 Aug 2026 · 14:20 ICT</span>
+      <span class="refresh"><i></i>live</span>
+    </div>
+  </header>
+
+  <!-- ============ STATUS STRIP ============ -->
+  <section class="strip" aria-label="System status">
+    <div class="strip__field" aria-hidden="true">
+      <span class="wash wash--e" style="--x:2%;--w:26%;--i:.85"></span>
+    </div>
+    <div class="strip__glass">
+
+      <div class="st st--alert">
+        <p class="st__k">Channels</p>
+        <p class="st__v">1 <span class="st__w">blocked</span></p>
+        <p class="st__s">3 ok · 1 stale · 1 blocked</p>
+      </div>
+
+      <div class="st st--alert">
+        <p class="st__k">Dead letter</p>
+        <p class="st__v">7 <span class="st__d st__d--up">↑ 4</span></p>
+        <p class="st__s">since 06:00, unreviewed</p>
+      </div>
+
+      <div class="st">
+        <p class="st__k">Ingested 24h</p>
+        <p class="st__v">429</p>
+        <p class="st__s">1.284 in window · 21d</p>
+      </div>
+
+      <div class="st st--warn">
+        <p class="st__k">Extraction confidence</p>
+        <p class="st__v">88<i>%</i> <span class="st__d st__d--dn">↓ 6</span></p>
+        <p class="st__s">was 94% last week</p>
+      </div>
+
+      <div class="st">
+        <p class="st__k">Items resolved</p>
+        <p class="st__v">1.104</p>
+        <p class="st__s">86% of validated events</p>
+      </div>
+
+      <div class="st">
+        <p class="st__k">Vocabulary gaps</p>
+        <p class="st__v">12</p>
+        <p class="st__s">9 condition · 3 item type</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ TRENDS ============ -->
+  <section class="sec" aria-labelledby="h-tr">
+    <div class="sec__h">
+      <h2 id="h-tr">Trends, 14 days</h2>
+      <p>Extraction confidence and failure rate across all channels.</p>
+    </div>
+
+    <div class="trends">
+
+      <div class="pane">
+        <div class="pane__field" aria-hidden="true"><span class="wash wash--w" style="--x:56%;--w:44%;--i:.62"></span></div>
+        <div class="pane__glass">
+          <p class="tr__k">Extraction confidence</p>
+          <p class="tr__v">88<i>%</i> <span class="tr__d tr__d--dn">↓ 6 pts</span></p>
+          <div class="line" role="img" aria-label="Extraction confidence declining from 94 percent to 88 percent over 14 days">
+            <svg viewBox="0 0 280 60" preserveAspectRatio="none" aria-hidden="true">
+              <polyline points="0,14 20,12 40,15 60,13 80,16 100,14 120,18 140,17 160,22 180,26 200,25 220,32 240,36 260,38 280,40"/>
+            </svg>
+          </div>
+          <p class="tr__s">Falling since 24 Jul. Upstream prompt change is the likely cause.</p>
+        </div>
+      </div>
+
+      <div class="pane">
+        <div class="pane__field" aria-hidden="true"><span class="wash wash--e" style="--x:60%;--w:40%;--i:.55"></span></div>
+        <div class="pane__glass">
+          <p class="tr__k">Dead letter rate</p>
+          <p class="tr__v">1.6<i>%</i> <span class="tr__d tr__d--up">↑ 1.1</span></p>
+          <div class="line line--e" role="img" aria-label="Dead letter rate rising over 14 days">
+            <svg viewBox="0 0 280 60" preserveAspectRatio="none" aria-hidden="true">
+              <polyline points="0,52 20,53 40,51 60,52 80,50 100,51 120,48 140,49 160,44 180,41 200,38 220,32 240,28 260,22 280,18"/>
+            </svg>
+          </div>
+          <p class="tr__s">7 rejected today, all from two channels.</p>
+        </div>
+      </div>
+
+      <div class="pane">
+        <div class="pane__field" aria-hidden="true"><span class="wash" style="--x:0%;--w:64%;--i:.75"></span></div>
+        <div class="pane__glass">
+          <p class="tr__k">Item types with a baseline</p>
+          <p class="tr__v">9 <s>/ 12</s></p>
+          <div class="line" role="img" aria-label="Item types with a computable baseline, rising from 6 to 9 over 14 days">
+            <svg viewBox="0 0 280 60" preserveAspectRatio="none" aria-hidden="true">
+              <polyline points="0,46 20,46 40,42 60,42 80,42 100,38 120,38 140,34 160,34 180,30 200,30 220,26 240,26 260,22 280,22"/>
+            </svg>
+          </div>
+          <p class="tr__s">3 still below the minimum sample of 8.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ CHANNEL TABLE ============ -->
+  <section class="sec" aria-labelledby="h-ch">
+    <div class="sec__h">
+      <h2 id="h-ch">Channels</h2>
+      <p>Ingest and extraction per channel, last 24 hours.</p>
+    </div>
+
+    <div class="tw">
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th scope="col" class="c-ch">Channel</th>
+            <th scope="col">Status</th>
+            <th scope="col">Last crawl</th>
+            <th scope="col" class="num">In 24h</th>
+            <th scope="col" class="c-tr">14-day ingest</th>
+            <th scope="col" class="num">Extracted</th>
+            <th scope="col" class="num">Conf.</th>
+            <th scope="col" class="num">Low</th>
+            <th scope="col" class="num">DLQ</th>
+            <th scope="col" class="num">Unmapped</th>
+          </tr>
+        </thead>
+        <tbody>
+
+          <tr>
+            <th scope="row" class="c-ch"><span class="chn">fb_group · đồ công nghệ cũ</span><span class="chid">facebook_group / 4471</span></th>
+            <td><span class="dot dot--ok"></span>ok</td>
+            <td class="rel">4m</td>
+            <td class="num strong">128</td>
+            <td class="c-tr">
+              <span class="spark" role="img" aria-label="14 day ingest, steady, today 128">
+                <i style="--h:52%"></i><i style="--h:60%"></i><i style="--h:48%"></i><i style="--h:71%"></i><i style="--h:66%"></i><i style="--h:58%"></i><i style="--h:80%"></i><i style="--h:74%"></i><i style="--h:62%"></i><i style="--h:69%"></i><i style="--h:77%"></i><i style="--h:64%"></i><i style="--h:70%"></i><i class="now" style="--h:76%"></i>
+              </span>
+            </td>
+            <td class="num">121</td>
+            <td class="num">94<s>%</s></td>
+            <td class="num">7</td>
+            <td class="num">0</td>
+            <td class="num">2</td>
+          </tr>
+
+          <tr>
+            <th scope="row" class="c-ch"><span class="chn">fb_group · chợ điện thoại</span><span class="chid">facebook_group / 8820</span></th>
+            <td><span class="dot dot--ok"></span>ok</td>
+            <td class="rel">11m</td>
+            <td class="num strong">86</td>
+            <td class="c-tr">
+              <span class="spark" role="img" aria-label="14 day ingest, slight decline, today 86">
+                <i style="--h:74%"></i><i style="--h:80%"></i><i style="--h:69%"></i><i style="--h:72%"></i><i style="--h:64%"></i><i style="--h:61%"></i><i style="--h:66%"></i><i style="--h:58%"></i><i style="--h:54%"></i><i style="--h:57%"></i><i style="--h:50%"></i><i style="--h:48%"></i><i style="--h:52%"></i><i class="now" style="--h:47%"></i>
+              </span>
+            </td>
+            <td class="num">79</td>
+            <td class="num">91<s>%</s></td>
+            <td class="num">7</td>
+            <td class="num warn">2</td>
+            <td class="num">4</td>
+          </tr>
+
+          <tr class="tr--blocked">
+            <th scope="row" class="c-ch"><span class="chn">fb_group · thanh lý đồ cũ HN</span><span class="chid">facebook_group / 1039</span></th>
+            <td><span class="dot dot--block"></span><b class="blocked">blocked</b></td>
+            <td class="rel rel--bad">3h 12m</td>
+            <td class="num nil">0</td>
+            <td class="c-tr">
+              <span class="spark spark--dead" role="img" aria-label="14 day ingest, stopped 3 days ago">
+                <i style="--h:66%"></i><i style="--h:72%"></i><i style="--h:61%"></i><i style="--h:70%"></i><i style="--h:64%"></i><i style="--h:68%"></i><i style="--h:59%"></i><i style="--h:71%"></i><i style="--h:63%"></i><i style="--h:55%"></i><i style="--h:0%"></i><i style="--h:0%"></i><i style="--h:0%"></i><i class="now" style="--h:0%"></i>
+              </span>
+            </td>
+            <td class="num nil">—</td>
+            <td class="num nil">—</td>
+            <td class="num nil">—</td>
+            <td class="num">0</td>
+            <td class="num nil">—</td>
+          </tr>
+
+          <tr>
+            <th scope="row" class="c-ch"><span class="chn">marketplace</span><span class="chid">facebook_marketplace</span></th>
+            <td><span class="dot dot--stale"></span><b class="stale">stale</b></td>
+            <td class="rel rel--warn">1h 40m</td>
+            <td class="num">12</td>
+            <td class="c-tr">
+              <span class="spark" role="img" aria-label="14 day ingest, low and falling, today 12">
+                <i style="--h:40%"></i><i style="--h:36%"></i><i style="--h:42%"></i><i style="--h:31%"></i><i style="--h:28%"></i><i style="--h:33%"></i><i style="--h:24%"></i><i style="--h:26%"></i><i style="--h:19%"></i><i style="--h:22%"></i><i style="--h:16%"></i><i style="--h:14%"></i><i style="--h:11%"></i><i class="now" style="--h:9%"></i>
+              </span>
+            </td>
+            <td class="num">10</td>
+            <td class="num warn">88<s>%</s></td>
+            <td class="num">2</td>
+            <td class="num warn">1</td>
+            <td class="num">1</td>
+          </tr>
+
+          <tr>
+            <th scope="row" class="c-ch"><span class="chn">chotot</span><span class="chid">chotot.vn</span></th>
+            <td><span class="dot dot--ok"></span>ok</td>
+            <td class="rel">7m</td>
+            <td class="num strong">203</td>
+            <td class="c-tr">
+              <span class="spark" role="img" aria-label="14 day ingest, strongest channel, today 203">
+                <i style="--h:70%"></i><i style="--h:78%"></i><i style="--h:82%"></i><i style="--h:76%"></i><i style="--h:88%"></i><i style="--h:80%"></i><i style="--h:92%"></i><i style="--h:86%"></i><i style="--h:95%"></i><i style="--h:90%"></i><i style="--h:84%"></i><i style="--h:93%"></i><i style="--h:88%"></i><i class="now" style="--h:100%"></i>
+              </span>
+            </td>
+            <td class="num">195</td>
+            <td class="num">96<s>%</s></td>
+            <td class="num">8</td>
+            <td class="num warn">4</td>
+            <td class="num">5</td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ PIPELINE + EXTRACTIONS ============ -->
+  <div class="cols">
+
+    <section class="sec" aria-labelledby="h-pipe">
+      <div class="sec__h">
+        <h2 id="h-pipe">Pipeline, last 24 hours</h2>
+        <p>Where volume is lost between crawl and baseline.</p>
+      </div>
+
+      <div class="pane">
+        <div class="pane__field" aria-hidden="true">
+          <span class="wash" style="--x:0%;--w:44%;--i:.74"></span>
+        </div>
+        <div class="pane__glass">
+          <ol class="pipe">
+            <li>
+              <span class="pipe__k">Events received</span>
+              <span class="pipe__bar"><i style="--p:100%"></i></span>
+              <span class="pipe__v">429</span>
+              <span class="pipe__loss"></span>
+            </li>
+            <li>
+              <span class="pipe__k">Validated</span>
+              <span class="pipe__bar"><i style="--p:98.4%"></i></span>
+              <span class="pipe__v">422</span>
+              <span class="pipe__loss pipe__loss--bad">−7 dead letter</span>
+            </li>
+            <li>
+              <span class="pipe__k">Extracted</span>
+              <span class="pipe__bar"><i style="--p:94.6%"></i></span>
+              <span class="pipe__v">405</span>
+              <span class="pipe__loss">−17 low confidence</span>
+            </li>
+            <li>
+              <span class="pipe__k">Price parsed</span>
+              <span class="pipe__bar"><i style="--p:91.4%"></i></span>
+              <span class="pipe__v">392</span>
+              <span class="pipe__loss">−13 unparseable</span>
+            </li>
+            <li>
+              <span class="pipe__k">Item resolved</span>
+              <span class="pipe__bar"><i style="--p:86.5%"></i></span>
+              <span class="pipe__v">371</span>
+              <span class="pipe__loss">−21 no item type</span>
+            </li>
+            <li>
+              <span class="pipe__k">Into baselines</span>
+              <span class="pipe__bar"><i class="fin" style="--p:74.1%"></i></span>
+              <span class="pipe__v">318</span>
+              <span class="pipe__loss">−53 excluded</span>
+            </li>
+          </ol>
+          <p class="pipe__note">Excluded: shop sellers, condition <b>new</b>, bundles, unmapped conditions. Every excluded row is stored and inspectable.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="h-recent">
+      <div class="sec__h">
+        <h2 id="h-recent">Recently extracted</h2>
+        <p>Last 6 listings through the pipeline.</p>
+      </div>
+
+      <div class="pane">
+        <div class="pane__field" aria-hidden="true">
+          <span class="wash" style="--x:30%;--w:40%;--i:.66"></span>
+        </div>
+        <div class="pane__glass">
+          <ul class="feed">
+            <li>
+              <div class="feed__r1">
+                <span class="feed__it">iPhone 13 128GB</span>
+                <span class="feed__pr">5.900.000<s>₫</s></span>
+              </div>
+              <div class="feed__r2">
+                <span class="tag">likenew</span>
+                <span class="feed__ch">fb_group / 4471</span>
+                <span class="feed__cf feed__cf--ok">0.94</span>
+                <span class="feed__t">4m</span>
+              </div>
+              <p class="feed__raw" lang="vi">“Máy đẹp như mới, pin 92%, giá 5tr9 fix nhẹ.”</p>
+            </li>
+            <li>
+              <div class="feed__r1">
+                <span class="feed__it">Xiaomi Redmi Note 13</span>
+                <span class="feed__pr">3.050.000<s>₫</s></span>
+              </div>
+              <div class="feed__r2">
+                <span class="tag">fullbox</span>
+                <span class="feed__ch">chotot.vn</span>
+                <span class="feed__cf feed__cf--ok">0.97</span>
+                <span class="feed__t">9m</span>
+              </div>
+              <p class="feed__raw" lang="vi">“Fullbox nguyên seal chưa kích hoạt, bảo hành 12 tháng.”</p>
+            </li>
+            <li class="feed--warn">
+              <div class="feed__r1">
+                <span class="feed__it">Sony WH-1000XM4</span>
+                <span class="feed__pr">1.850.000<s>₫</s></span>
+              </div>
+              <div class="feed__r2">
+                <span class="tag tag--gap">99% · unmapped</span>
+                <span class="feed__ch">chotot.vn</span>
+                <span class="feed__cf">0.71</span>
+                <span class="feed__t">14m</span>
+              </div>
+              <p class="feed__raw" lang="vi">“Màu đen, dùng kỹ còn 99%, có hộp.”</p>
+            </li>
+            <li>
+              <div class="feed__r1">
+                <span class="feed__it">Galaxy Buds 4</span>
+                <span class="feed__pr">2.100.000<s>₫</s></span>
+              </div>
+              <div class="feed__r2">
+                <span class="tag">likenew</span>
+                <span class="feed__ch">fb_group / 8820</span>
+                <span class="feed__cf feed__cf--ok">0.91</span>
+                <span class="feed__t">22m</span>
+              </div>
+              <p class="feed__raw" lang="vi">“Thanh lý fullbox, ít dùng, còn nguyên hộp sạc.”</p>
+            </li>
+            <li class="feed--bad">
+              <div class="feed__r1">
+                <span class="feed__it feed__it--none">no item type resolved</span>
+                <span class="feed__pr feed__pr--none">3tr2</span>
+              </div>
+              <div class="feed__r2">
+                <span class="tag tag--gap">unresolved</span>
+                <span class="feed__ch">fb_group / 8820</span>
+                <span class="feed__cf feed__cf--bad">0.38</span>
+                <span class="feed__t">27m</span>
+              </div>
+              <p class="feed__raw" lang="vi">“Cần bán gấp, ai quan tâm ib, hàng còn mới, giá 3tr2.”</p>
+            </li>
+            <li>
+              <div class="feed__r1">
+                <span class="feed__it">iPhone 12 64GB</span>
+                <span class="feed__pr">4.400.000<s>₫</s></span>
+              </div>
+              <div class="feed__r2">
+                <span class="tag">99%</span>
+                <span class="feed__ch">chotot.vn</span>
+                <span class="feed__cf feed__cf--ok">0.93</span>
+                <span class="feed__t">31m</span>
+              </div>
+              <p class="feed__raw" lang="vi">“iPhone 12 64GB pin 88%, máy zin all, có hộp.”</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+
+  <footer class="ft">
+    <p>Advisory only. Nothing on this page acts on a channel or a listing.</p>
+    <p class="syn">Illustrative data — no listings have been ingested and no crawler is connected.</p>
+  </footer>
+</div>
+
+<style>
+  :root {
+    --void:  #070B10;
+    --deep:  #0B1119;
+    --glass: rgba(255,255,255,0.05);
+    --glass2:rgba(255,255,255,0.08);
+    --hair:  rgba(255,255,255,0.13);
+    --hair2: rgba(255,255,255,0.065);
+    --fg:    #EAF1F6;
+    --fg2:   #9AAEBD;
+    --fg3:#8CA0AD;
+    --signal:#38D6E0;
+    --ember: #FF7A45;
+    --amber: #F2B33D;
+    --ok:    #54E39B;
+    --d: "Manrope", ui-sans-serif, system-ui, sans-serif;
+    --t: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
+    --e: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --void: #EDF1F5; --deep: #E3E9EF;
+      --glass: rgba(255,255,255,0.66); --glass2: rgba(255,255,255,0.86);
+      --hair: rgba(10,25,40,0.15); --hair2: rgba(10,25,40,0.075);
+      --fg: #0C1821; --fg2: #3D5568; --fg3:#4C6072;
+      --signal: #0A6E78; --ember:#A83505; --amber: #7A5608; --ok: #11784F;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--void); color: var(--fg);
+    font-family: var(--t); font-size:0.82rem; line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .app { max-width: 1320px; margin: 0 auto; padding: 0 20px 48px; }
+
+  /* ---- header ---- */
+  .hd {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    gap: 20px; flex-wrap: wrap; padding: 26px 2px 18px;
+  }
+  .hd h1 {
+    margin: 0; font-family: var(--d); font-weight: 800;
+    font-size: 1.9rem; letter-spacing: -0.04em;
+  }
+  .hd p { margin: 5px 0 0; font-size: 0.8125rem; color: var(--fg2); }
+  .hd__r { display: flex; align-items: center; gap: 12px; }
+  .stamp {
+    font-family: var(--d); font-size: 0.75rem; color: var(--fg3);
+    font-variant-numeric: tabular-nums;
+  }
+  .refresh {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-family: var(--d); font-size: 0.72rem; font-weight: 600;
+    color: var(--fg2); background: var(--glass2);
+    border: 1px solid var(--hair); border-radius: 999px; padding: 5px 11px;
+  }
+  .refresh i { width: 6px; height: 6px; border-radius: 50%; background: var(--ok); }
+
+  /* ---- shared glass pane ---- */
+  .pane, .strip {
+    position: relative; border-radius: 14px; overflow: hidden;
+    background: var(--deep); border: 1px solid var(--hair2);
+  }
+  .pane__field, .strip__field { position: absolute; inset: 0; overflow: hidden; }
+  .wash {
+    position: absolute; top: 0; bottom: 0; left: var(--x); width: var(--w);
+    background: linear-gradient(90deg, transparent,
+      color-mix(in oklab, var(--signal) 30%, transparent), transparent);
+    filter: blur(30px);
+  }
+  .wash--e { background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--ember) 30%, transparent), transparent); }
+  .wash--w { background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--amber) 26%, transparent), transparent); }
+  .pane__glass, .strip__glass {
+    position: relative;
+    background: var(--glass);
+    backdrop-filter: blur(24px) saturate(140%);
+    -webkit-backdrop-filter: blur(24px) saturate(140%);
+  }
+
+  /* ---- status strip ---- */
+  .strip { margin-bottom: 18px; }
+  .strip__glass {
+    display: grid; grid-template-columns: repeat(6, 1fr);
+  }
+  .st { padding: 15px 16px 16px; border-right: 1px solid var(--hair2); }
+  .st:last-child { border-right: 0; }
+  .st__k {
+    margin: 0; font-family: var(--d); font-size: 0.66rem; font-weight: 600;
+    letter-spacing: 0.11em; text-transform: uppercase; color: var(--fg3);
+  }
+  .st__v {
+    margin: 9px 0 0; font-family: var(--d); font-weight: 800;
+    font-size:1.05rem; letter-spacing: -0.04em; line-height: 1;
+    font-variant-numeric: tabular-nums;
+    display: flex; align-items: baseline; gap: 7px; flex-wrap: wrap;
+  }
+  .st__v i { font-style: normal; font-size: 0.55em; font-weight: 700; }
+  .st__w { font-size: 0.8rem; font-weight: 700; color: var(--ember); letter-spacing: -0.01em; }
+  .st--alert .st__v { color: var(--ember); }
+  .st--warn .st__v { color: var(--amber); }
+  .st__d { font-size: 0.72rem; font-weight: 700; }
+  .st__d--up { color: var(--ember); }
+  .st__d--dn { color: var(--amber); }
+  .st__s { margin: 8px 0 0; font-size: 0.72rem; color: var(--fg3); line-height: 1.4; }
+
+  /* ---- sections ---- */
+  .sec { margin-bottom: 20px; }
+  .sec__h { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+  .sec__h h2 {
+    margin: 0; font-family: var(--d); font-weight: 700;
+    font-size:0.88rem; letter-spacing: -0.02em;
+  }
+  .sec__h p { margin: 0; font-size: 0.75rem; color: var(--fg3); }
+
+  /* ---- channel table ---- */
+  .tw {
+    border-radius: 14px; overflow: hidden;
+    border: 1px solid var(--hair2); background: var(--deep);
+  }
+  .tbl { width: 100%; border-collapse: collapse; font-family: var(--d); }
+  .tbl thead th {
+    text-align: left; padding: 11px 12px;
+    font-size: 0.66rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--fg3);
+    background: var(--glass2); border-bottom: 1px solid var(--hair2);
+    white-space: nowrap;
+  }
+  .tbl tbody tr { border-bottom: 1px solid var(--hair2); }
+  .tbl tbody tr:last-child { border-bottom: 0; }
+  .tbl tbody tr:hover { background: var(--glass); }
+  .tbl td, .tbl tbody th {
+    padding: 12px; font-size: 0.83rem; font-weight: 600;
+    font-variant-numeric: tabular-nums; vertical-align: middle;
+    text-align: left;
+  }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  th.num { text-align: right; }
+  .strong { color: var(--fg); font-weight: 700; }
+  .nil { color: var(--fg3); font-weight: 500; }
+  .warn { color: var(--ember); }
+  .tbl s { text-decoration: none; font-weight: 500; color: var(--fg3); font-size: 0.85em; }
+
+  .c-ch { min-width: 210px; }
+  .chn { display: block; font-weight: 700; letter-spacing: -0.015em; font-family: var(--t); }
+  .chid {
+    display: block; margin-top: 2px;
+    font-size:0.72rem; font-weight: 500; color: var(--fg3);
+  }
+  .dot {
+    display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+    margin-right: 7px; vertical-align: 1px;
+  }
+  .dot--ok { background: var(--ok); }
+  .dot--block { background: var(--ember); }
+  .dot--stale { background: var(--amber); }
+  .blocked { color: var(--ember); font-weight: 800; }
+  .stale { color: var(--amber); font-weight: 700; }
+  .rel { color: var(--fg2); }
+  .rel--bad { color: var(--ember); font-weight: 700; }
+  .rel--warn { color: var(--amber); }
+  .tr--blocked { background: color-mix(in oklab, var(--ember) 7%, transparent); }
+
+  .c-tr { width: 132px; }
+  .spark { display: flex; align-items: flex-end; gap: 2px; height: 26px; }
+  .spark i {
+    flex: 1; height: var(--h); min-height: 1px;
+    background: color-mix(in oklab, var(--signal) 45%, transparent);
+    border-radius:2px;
+  }
+  .spark .now { background: var(--signal); }
+  .spark--dead i { background: color-mix(in oklab, var(--fg3) 40%, transparent); }
+  .spark--dead .now { background: transparent; }
+
+  /* ---- two column ---- */
+  .cols { display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; }
+
+  /* ---- pipeline ---- */
+  .pane__glass { padding: 16px; }
+  .pipe { list-style: none; margin: 0; padding: 0; }
+  .pipe li {
+    display: grid;
+    grid-template-columns: 116px 1fr 52px 128px;
+    align-items: center; gap: 12px;
+    padding: 7px 0;
+  }
+  .pipe__k {
+    font-family: var(--d); font-size: 0.75rem; font-weight: 600; color: var(--fg2);
+  }
+  .pipe__bar { height: 9px; border-radius: 2px; background: var(--hair2); overflow: hidden; }
+  .pipe__bar i {
+    display: block; height: 100%; width: var(--p);
+    background: color-mix(in oklab, var(--signal) 62%, transparent);
+  }
+  .pipe__bar .fin { background: var(--signal); }
+  .pipe__v {
+    font-family: var(--d); font-size: 0.9rem; font-weight: 800;
+    font-variant-numeric: tabular-nums; text-align: right;
+  }
+  .pipe__loss {
+    font-family: var(--d); font-size: 0.72rem; font-weight: 600;
+    color: var(--fg3); text-align: right;
+  }
+  .pipe__loss--bad { color: var(--ember); }
+  .pipe__note {
+    margin: 12px 0 0; padding-top: 12px; border-top: 1px solid var(--hair2);
+    font-size: 0.75rem; color: var(--fg3); line-height: 1.5;
+  }
+  .pipe__note b { color: var(--fg2); }
+
+  /* ---- recent feed ---- */
+  .feed { list-style: none; margin: 0; padding: 0; }
+  .feed li { padding: 10px 0; border-bottom: 1px solid var(--hair2); }
+  .feed li:last-child { border-bottom: 0; }
+  .feed__r1 { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .feed__it {
+    font-family: var(--d); font-size: 0.86rem; font-weight: 700; letter-spacing: -0.02em;
+  }
+  .feed__it--none { color: var(--fg3); font-weight: 600; font-style: italic; }
+  .feed__pr {
+    font-family: var(--d); font-size: 0.86rem; font-weight: 800;
+    font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+  .feed__pr s { text-decoration: none; font-size: 0.72em; font-weight: 600; }
+  .feed__pr--none { color: var(--fg3); font-weight: 600; }
+  .feed__r2 { display: flex; align-items: center; gap: 8px; margin-top: 5px; flex-wrap: wrap; }
+  .tag {
+    font-family: var(--d); font-size: 0.63rem; font-weight: 700;
+    letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg2);
+    border: 1px solid var(--hair); border-radius: 999px; padding: 2px 8px;
+  }
+  .tag--gap { color: var(--amber); border-color: color-mix(in oklab, var(--amber) 42%, transparent); }
+  .feed__ch { font-family: var(--d); font-size: 0.7rem; color: var(--fg3); font-weight: 600; }
+  .feed__cf {
+    font-family: var(--d); font-size: 0.7rem; font-weight: 700;
+    font-variant-numeric: tabular-nums; color: var(--amber); margin-left: auto;
+  }
+  .feed__cf--ok { color: var(--fg2); }
+  .feed__cf--bad { color: var(--ember); }
+  .feed__t { font-family: var(--d); font-size: 0.7rem; color: var(--fg3); font-weight: 600; }
+  .feed__raw {
+    margin: 6px 0 0; font-size: 0.78rem; line-height: 1.55;
+    color: var(--fg3); max-width: 60ch;
+  }
+  .feed--warn { background: color-mix(in oklab, var(--amber) 5%, transparent); }
+  .feed--bad { background: color-mix(in oklab, var(--ember) 5%, transparent); }
+
+  /* ---- trends ---- */
+  .trends { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .tr__k {
+    margin: 0; font-family: var(--d); font-size: 0.66rem; font-weight: 600;
+    letter-spacing: 0.11em; text-transform: uppercase; color: var(--fg3);
+  }
+  .tr__v {
+    margin: 9px 0 0; font-family: var(--d); font-weight: 800;
+    font-size: 1.5rem; letter-spacing: -0.04em; line-height: 1;
+    font-variant-numeric: tabular-nums;
+    display: flex; align-items: baseline; gap: 8px;
+  }
+  .tr__v i { font-style: normal; font-size: 0.55em; font-weight: 700; }
+  .tr__v s { text-decoration: none; font-size: 0.6em; font-weight: 600; color: var(--fg3); }
+  .tr__d { font-size: 0.72rem; font-weight: 700; }
+  .tr__d--up { color: var(--ember); }
+  .tr__d--dn { color: var(--amber); }
+  .line { margin-top: 13px; height: 52px; }
+  .line svg { width: 100%; height: 100%; display: block; }
+  .line polyline {
+    fill: none; stroke: var(--signal); stroke-width: 2;
+    stroke-linecap: round; stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .line--e polyline { stroke: var(--ember); }
+  .tr__s { margin: 11px 0 0; font-size: 0.73rem; color: var(--fg3); line-height: 1.45; }
+
+  .ft { padding: 22px 2px 0; margin-top: 8px; border-top: 1px solid var(--hair2); }
+  .ft p { margin: 0 0 6px; font-size: 0.78rem; color: var(--fg2); }
+  .syn { font-family: var(--d); font-size: 0.7rem; color: var(--fg3); }
+
+  /* Desktop-only page by decision. Below the table's readable width the
+     layout stacks so it stays usable, but it is not designed for a phone. */
+  @media (max-width: 1100px) {
+    .cols, .trends { grid-template-columns: 1fr; }
+    .strip__glass { grid-template-columns: repeat(3, 1fr); }
+    .st:nth-child(3) { border-right: 0; }
+    .tw { overflow-x: auto; }
+    .tbl { min-width: 940px; }
+  }
+</style>
+</body>
+</html>

@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alerts — Super Observation Console</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="app">
+
+  <header class="hd">
+    <div>
+      <h1>Alerts</h1>
+      <p class="hd__s">Delivered notifications and the rules behind them. Advisory only.</p>
+    </div>
+    <div class="hd__r">
+      <span class="k7">7 in 24h</span>
+      <button type="button" class="b">Delivery settings</button>
+    </div>
+  </header>
+
+  <p class="synth">Illustrative data — no listings ingested, no crawler connected.</p>
+
+  <nav class="tabs" aria-label="Sections">
+    <button type="button" class="tab tab--on">Delivered <s>7</s></button>
+    <button type="button" class="tab">Rules <s>4</s></button>
+    <button type="button" class="tab">Suppressed <s>12</s></button>
+  </nav>
+
+  <!-- ALERT 1: both triggers -->
+  <article class="al al--hot">
+    <div class="field" aria-hidden="true"><span class="band" style="--x:44%;--w:24%;--i:.92"></span></div>
+    <div class="al__g">
+      <div class="al__hd">
+        <div class="al__id">
+          <h2>iPhone 13 128GB</h2>
+          <span class="cond">likenew</span>
+        </div>
+        <span class="ago">14m ago</span>
+      </div>
+
+      <div class="al__row">
+        <span class="price">5.900.000<i>₫</i></span>
+        <span class="tg tg--both">target · baseline</span>
+      </div>
+
+      <p class="ev">Below your target of <b>6.500.000₫</b>, and <b>30% under</b> a baseline of 8.400.000₫ built from 19 comparables over 21 days.</p>
+
+      <p class="vi" lang="vi">“Máy đẹp như mới, pin 92%, còn bảo hành đến tháng 3. Giá 5tr9 fix nhẹ.”</p>
+
+      <div class="meta">
+        <span class="m">fb_group / 4471</span>
+        <span class="m">seller <b>·2f81</b></span>
+        <span class="m">delivered 14:06</span>
+      </div>
+
+      <div class="acts">
+        <a class="b b--go" href="#0">Open listing</a>
+        <a class="b" href="#0">19 comparables</a>
+        <a class="b" href="#0">Wishlist entry</a>
+      </div>
+    </div>
+  </article>
+
+  <!-- ALERT 2: target only, no baseline -->
+  <article class="al">
+    <div class="field field--thin" aria-hidden="true"><span class="band" style="--x:46%;--w:7%;--i:.2"></span></div>
+    <div class="al__g">
+      <div class="al__hd">
+        <div class="al__id">
+          <h2>Galaxy Buds 4</h2>
+          <span class="cond">likenew</span>
+        </div>
+        <span class="ago">1h ago</span>
+      </div>
+
+      <div class="al__row">
+        <span class="price price--t">2.100.000<i>₫</i></span>
+        <span class="tg tg--t">target only</span>
+      </div>
+
+      <p class="ev">Below your target of <b>2.500.000₫</b>. <span class="ev--none">No baseline exists for this item type, so no market comparison is claimed.</span> Retail is 4.290.000₫ as of 31 Jul.</p>
+
+      <p class="vi" lang="vi">“Thanh lý fullbox, mua tháng 5 ít dùng, còn nguyên hộp sạc và cọng dây. 2tr1 nha.”</p>
+
+      <div class="meta">
+        <span class="m">chotot.vn</span>
+        <span class="m">seller <b>·9c40</b></span>
+        <span class="m">delivered 13:12</span>
+      </div>
+
+      <div class="acts">
+        <a class="b b--go" href="#0">Open listing</a>
+        <button type="button" class="b b--off" disabled>No comparables</button>
+        <a class="b" href="#0">Wishlist entry</a>
+      </div>
+    </div>
+  </article>
+
+  <!-- ALERT 3: baseline only -->
+  <article class="al">
+    <div class="field" aria-hidden="true"><span class="band" style="--x:38%;--w:28%;--i:.85"></span></div>
+    <div class="al__g">
+      <div class="al__hd">
+        <div class="al__id">
+          <h2>Xiaomi Redmi Note 13</h2>
+          <span class="cond">fullbox</span>
+        </div>
+        <span class="ago">4h ago</span>
+      </div>
+
+      <div class="al__row">
+        <span class="price">2.400.000<i>₫</i></span>
+        <span class="tg">baseline only</span>
+      </div>
+
+      <p class="ev"><b>25% under</b> a baseline of 3.200.000₫ from 26 comparables over 21 days. You set no target for this entry, so the baseline supplied the number.</p>
+
+      <p class="vi" lang="vi">“Redmi Note 13 fullbox, dùng 2 tháng, còn bảo hành dài. Cần tiền nên bán rẻ.”</p>
+
+      <div class="meta">
+        <span class="m">chotot.vn</span>
+        <span class="m">seller <b>·71ab</b></span>
+        <span class="m">delivered 10:31</span>
+      </div>
+
+      <div class="acts">
+        <a class="b b--go" href="#0">Open listing</a>
+        <a class="b" href="#0">26 comparables</a>
+        <a class="b" href="#0">Wishlist entry</a>
+      </div>
+    </div>
+  </article>
+
+  <!-- SUPPRESSED -->
+  <section class="sup" aria-labelledby="sup-h">
+    <div class="sup__hd">
+      <h2 id="sup-h">Suppressed</h2>
+      <span class="sup__c">12 in 24h</span>
+    </div>
+    <p class="sup__n">Signals that did not become alerts, and why. Kept visible so a rule that is too tight is findable.</p>
+    <ul class="sl">
+      <li>
+        <span class="sn">Sony WH-1000XM4</span>
+        <span class="sp">1.850.000₫</span>
+        <span class="sr">insufficient sample · 3 of 8</span>
+        <span class="st">14m</span>
+      </li>
+      <li>
+        <span class="sn">iPhone 13 128GB</span>
+        <span class="sp">5.900.000₫</span>
+        <span class="sr">already alerted · same listing</span>
+        <span class="st">9m</span>
+      </li>
+      <li>
+        <span class="sn">iPad Air 5</span>
+        <span class="sp">6.200.000₫</span>
+        <span class="sr">shop seller · excluded</span>
+        <span class="st">2h</span>
+      </li>
+      <li>
+        <span class="sn">AirPods Pro 2</span>
+        <span class="sp">2.900.000₫</span>
+        <span class="sr">18% under · below 20% threshold</span>
+        <span class="st">3h</span>
+      </li>
+      <li>
+        <span class="sn">iPhone 12 64GB</span>
+        <span class="sp">4.400.000₫</span>
+        <span class="sr">low confidence · 0.38</span>
+        <span class="st">5h</span>
+      </li>
+    </ul>
+  </section>
+
+  <footer class="foot">
+    <p>A listing alerts at most once per wishlist entry, however many times it is re-observed. Nothing here acts on a listing or contacts a seller.</p>
+  </footer>
+</div>
+
+<style>
+  :root {
+    --void:#070B10; --deep:#0B1119;
+    --glass:rgba(255,255,255,.05); --glass2:rgba(255,255,255,.08);
+    --hair:rgba(255,255,255,.13); --hair2:rgba(255,255,255,.065);
+    --fg:#EAF1F6; --fg2:#9AAEBD; --fg3:#8CA0AD;
+    --signal:#38D6E0; --ember:#FF7A45; --amber:#F2B33D; --ok:#54E39B;
+    --d: Manrope, ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --t: "Be Vietnam Pro", ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --void:#EDF1F5; --deep:#E3E9EF;
+      --glass:rgba(255,255,255,.66); --glass2:rgba(255,255,255,.86);
+      --hair:rgba(10,25,40,.15); --hair2:rgba(10,25,40,.075);
+      --fg:#0C1821; --fg2:#3D5568; --fg3:#4C6072;
+      --signal:#0A6E78; --ember:#A83505; --amber:#7A5608; --ok:#11784F;
+    }
+  }
+  :root[data-theme="dark"] {
+    --void:#070B10; --deep:#0B1119;
+    --glass:rgba(255,255,255,.05); --glass2:rgba(255,255,255,.08);
+    --hair:rgba(255,255,255,.13); --hair2:rgba(255,255,255,.065);
+    --fg:#EAF1F6; --fg2:#9AAEBD; --fg3:#8CA0AD;
+    --signal:#38D6E0; --ember:#FF7A45; --amber:#F2B33D; --ok:#54E39B;
+  }
+  :root[data-theme="light"] {
+    --void:#EDF1F5; --deep:#E3E9EF;
+    --glass:rgba(255,255,255,.66); --glass2:rgba(255,255,255,.86);
+    --hair:rgba(10,25,40,.15); --hair2:rgba(10,25,40,.075);
+    --fg:#0C1821; --fg2:#3D5568; --fg3:#4C6072;
+    --signal:#0A6E78; --ember:#A83505; --amber:#7A5608; --ok:#11784F;
+  }
+
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--void); color:var(--fg); font-family:var(--d); font-size:0.82rem; line-height:1.5; -webkit-font-smoothing:antialiased; }
+  .app { max-width:840px; margin:0 auto; padding:0 14px 44px; }
+
+  .hd { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; flex-wrap:wrap; padding:24px 2px 8px; }
+  .hd h1 { margin:0; font-weight:800; font-size:clamp(1.5rem,6vw,1.9rem); letter-spacing:-.04em; }
+  .hd__s { margin:5px 0 0; font-size:.8125rem; color:var(--fg2); }
+  .hd__r { display:flex; align-items:center; gap:9px; flex-wrap:wrap; padding-top:4px; }
+  .k7 { font-size:.72rem; font-weight:700; color:var(--signal); font-variant-numeric:tabular-nums; }
+  .synth { margin:0 2px 16px; font-size:.7rem; color:var(--fg3); }
+
+  .field { position:absolute; inset:0; overflow:hidden; }
+  .band { position:absolute; top:0; bottom:0; left:var(--x); width:var(--w); background:linear-gradient(90deg,transparent,color-mix(in oklab,var(--signal) calc(var(--i)*66%),transparent),transparent); filter:blur(14px); }
+  .field--thin { opacity:.8; }
+  .field--void { background:#000; }
+  @media (prefers-color-scheme: light) { .field--void { background:#CCD6DE; } }
+  :root[data-theme="light"] .field--void { background:#CCD6DE; }
+  :root[data-theme="dark"] .field--void { background:#000; }
+
+  .tabs { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px; }
+  .tab { font-family:inherit; font-size:.78rem; font-weight:600; color:var(--fg2); background:transparent; border:1px solid var(--hair); border-radius:999px; padding:9px 14px; min-height:42px; cursor:pointer; }
+  .tab s { text-decoration:none; color:var(--fg3); font-weight:500; margin-left:5px; }
+  .tab:hover { border-color:var(--fg3); }
+  .tab:focus-visible { outline:2px solid var(--signal); outline-offset:2px; }
+  .tab--on { background:var(--fg); color:var(--void); border-color:var(--fg); }
+  .tab--on s { color:var(--void); opacity:.6; }
+
+  .al { position:relative; border-radius:14px; overflow:hidden; background:var(--deep); border:1px solid var(--hair2); margin-bottom:11px; }
+  .al--hot { border-color:color-mix(in oklab,var(--ember) 32%,transparent); }
+  .al__g { position:relative; background:var(--glass); backdrop-filter:blur(24px) saturate(140%); -webkit-backdrop-filter:blur(24px) saturate(140%); padding:15px; }
+
+  .al__hd { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  .al__id { display:flex; align-items:baseline; gap:9px; flex-wrap:wrap; }
+  .al__hd h2 { margin:0; font-size:1.02rem; font-weight:700; letter-spacing:-.025em; }
+  .cond { font-size:.62rem; font-weight:600; letter-spacing:.09em; text-transform:uppercase; color:var(--fg3); border:1px solid var(--hair); border-radius:999px; padding:3px 9px; }
+  .ago { font-size:.73rem; color:var(--fg3); font-weight:500; white-space:nowrap; }
+
+  .al__row { display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin-top:11px; }
+  .price { font-size:clamp(1.5rem,6.4vw,1.85rem); font-weight:800; letter-spacing:-.045em; font-variant-numeric:tabular-nums; line-height:1; color:var(--ember); }
+  .price i { font-style:normal; font-size:.6em; font-weight:700; }
+  .price--t { color:var(--ok); }
+  .tg { font-size:.65rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--fg3); border:1px solid var(--hair); border-radius:999px; padding:4px 10px; white-space:nowrap; }
+  .tg--both { color:var(--ember); border-color:color-mix(in oklab,var(--ember) 45%,transparent); }
+  .tg--t { color:var(--ok); border-color:color-mix(in oklab,var(--ok) 45%,transparent); }
+
+  .ev { margin:11px 0 0; font-size:.85rem; line-height:1.55; color:var(--fg2); max-width:64ch; }
+  .ev b { color:var(--fg); font-weight:700; font-variant-numeric:tabular-nums; }
+  .ev--none { color:var(--fg3); }
+
+  .vi { font-family:var(--t); margin:10px 0 0; font-size:.79rem; line-height:1.6; color:var(--fg3); max-width:62ch; padding-left:12px; border-left:1px solid var(--hair2); }
+
+  .meta { display:flex; gap:16px; flex-wrap:wrap; margin-top:12px; padding-top:11px; border-top:1px solid var(--hair2); }
+  .m { font-size:.71rem; color:var(--fg3); font-weight:500; }
+  .m b { color:var(--fg2); font-weight:700; }
+
+  .acts { display:flex; gap:7px; flex-wrap:wrap; margin-top:12px; }
+  .b { font-family:inherit; font-size:.79rem; font-weight:600; color:var(--fg); background:var(--glass2); border:1px solid var(--hair); border-radius:8px; padding:10px 14px; min-height:44px; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; }
+  .b:hover { border-color:var(--fg3); }
+  .b:focus-visible { outline:2px solid var(--signal); outline-offset:2px; }
+  .b--go { background:var(--fg); color:var(--void); border-color:var(--fg); }
+  .b--off { color:var(--fg3); border-style:dashed; border-color:var(--hair2); cursor:not-allowed; }
+
+  .sup { background:var(--deep); border:1px solid var(--hair2); border-radius:14px; padding:15px; margin-top:16px; }
+  .sup__hd { display:flex; align-items:baseline; justify-content:space-between; gap:12px; }
+  .sup__hd h2 { margin:0; font-size:0.88rem; font-weight:700; letter-spacing:-.02em; }
+  .sup__c { font-size:.73rem; font-weight:600; color:var(--fg3); font-variant-numeric:tabular-nums; }
+  .sup__n { margin:8px 0 12px; font-size:.77rem; color:var(--fg3); line-height:1.5; max-width:64ch; }
+  .sl { list-style:none; margin:0; padding:0; }
+  .sl li { display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; padding:9px 0; border-top:1px solid var(--hair2); }
+  .sn { font-size:.82rem; font-weight:700; min-width:150px; }
+  .sp { font-size:.8rem; font-weight:600; color:var(--fg2); font-variant-numeric:tabular-nums; }
+  .sr { font-size:.73rem; color:var(--fg3); font-weight:500; }
+  .st { font-size:.72rem; color:var(--fg3); margin-left:auto; font-variant-numeric:tabular-nums; }
+
+  .foot { padding:20px 2px 0; margin-top:14px; border-top:1px solid var(--hair2); }
+  .foot p { margin:0; font-size:.77rem; color:var(--fg2); max-width:66ch; }
+
+  @media (min-width:640px) { .app { padding:0 20px 48px; } }
+</style>
+
+</body>
+</html>

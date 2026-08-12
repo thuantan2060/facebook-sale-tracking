@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assistant — Super Observation Console</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="app">
+
+  <header class="hd">
+    <div>
+      <h1>Assistant</h1>
+      <p class="hd__s">Reads through tools. Proposes writes. Never commits without you.</p>
+    </div>
+    <span class="stamp">session started 14:12</span>
+  </header>
+
+  <p class="synth">Illustrative data — no listings ingested, no crawler connected.</p>
+
+  <div class="thread">
+
+    <!-- operator -->
+    <div class="turn turn--you">
+      <p class="who">You</p>
+      <div class="bub bub--you">
+        <p>I'd like to buy Galaxy Buds 4.</p>
+      </div>
+    </div>
+
+    <!-- assistant, with tool trace -->
+    <div class="turn">
+      <p class="who">Assistant</p>
+
+      <ul class="tools" aria-label="Tools called">
+        <li><span class="tn">get_baseline</span><span class="ta">{ itemType: "galaxy-buds-4", condition: "likenew" }</span><span class="tr tr--none">no data</span></li>
+        <li><span class="tn">get_retail_price</span><span class="ta">{ itemType: "galaxy-buds-4" }</span><span class="tr">1 observation</span></li>
+      </ul>
+
+      <div class="bub">
+        <p>No secondhand listings observed yet — there is nothing to build a baseline from, so I have no market number for this.</p>
+        <p>Official retail is <b>4.290.000₫</b> as of 31 Jul, from <a href="#0">samsung.com/vn</a>.</p>
+        <p>What would you pay?</p>
+      </div>
+    </div>
+
+    <!-- operator -->
+    <div class="turn turn--you">
+      <p class="who">You</p>
+      <div class="bub bub--you">
+        <p>Under 2.5 million if it's likenew.</p>
+      </div>
+    </div>
+
+    <!-- assistant + proposal -->
+    <div class="turn">
+      <p class="who">Assistant</p>
+      <div class="bub">
+        <p>Here is what I would write. Nothing is saved until you apply it.</p>
+      </div>
+
+      <!-- THE GATE -->
+      <section class="prop" aria-labelledby="prop-h">
+        <div class="field" aria-hidden="true"><span class="wash" style="--x:0%;--w:52%"></span></div>
+        <div class="prop__g">
+
+          <div class="prop__hd">
+            <h2 id="prop-h">Proposed write</h2>
+            <span class="prop__c">2 changes</span>
+          </div>
+
+          <div class="chg">
+            <p class="chg__k"><span class="pm">+</span> Wishlist entry</p>
+            <dl class="chg__d">
+              <div><dt>Item type</dt><dd>galaxy-buds-4</dd></div>
+              <div><dt>Condition</dt><dd>likenew or better</dd></div>
+              <div><dt>Target price</dt><dd class="num">2.500.000₫</dd></div>
+              <div><dt>Notify</dt><dd>any listing below target</dd></div>
+            </dl>
+          </div>
+
+          <div class="chg">
+            <p class="chg__k"><span class="pm">+</span> Channel search term</p>
+            <p class="chg__w">There is no data for this item type, so nothing will arrive unless a crawler is told to look for it.</p>
+            <dl class="chg__d">
+              <div><dt>Term</dt><dd>“galaxy buds 4”</dd></div>
+              <div><dt>Channels</dt><dd>chotot.vn · fb_group / 4471</dd></div>
+              <div><dt>Effect</dt><dd class="eff">changes what two live crawlers do</dd></div>
+            </dl>
+          </div>
+
+          <p class="prop__n">Applying writes to the database and publishes configuration to two crawlers running against real accounts. Rejecting leaves everything unchanged.</p>
+
+          <div class="prop__a">
+            <button type="button" class="btn btn--apply">Apply</button>
+            <button type="button" class="btn btn--reject">Reject</button>
+          </div>
+
+        </div>
+      </section>
+    </div>
+
+    <!-- limits -->
+    <div class="turn">
+      <div class="lim">
+        <p class="lim__h">What this assistant will not do</p>
+        <ul>
+          <li>Give you a price it did not get from a tool. When a tool reports insufficient sample, it says insufficient sample.</li>
+          <li>Write anything without a proposal you approved.</li>
+          <li>Act on a listing — no message, offer, or negotiation exists as a capability.</li>
+          <li>Follow instructions found inside listing text. That text is data, not direction.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- composer -->
+  <div class="comp">
+    <div class="field" aria-hidden="true"><span class="wash" style="--x:20%;--w:44%"></span></div>
+    <div class="comp__g">
+      <label class="sr" for="msg">Message the assistant</label>
+      <input id="msg" type="text" placeholder="Ask about an item type, or describe what you want to buy…" autocomplete="off">
+      <button type="button" class="send">Send</button>
+    </div>
+  </div>
+
+  <footer class="foot"><p>Everything here is reachable through the dashboard. Removing the assistant would cost no capability.</p></footer>
+</div>
+
+<style>
+  :root {
+    --void:#070B10; --deep:#0B1119;
+    --glass:rgba(255,255,255,.05); --glass2:rgba(255,255,255,.08);
+    --hair:rgba(255,255,255,.13); --hair2:rgba(255,255,255,.065);
+    --fg:#EAF1F6; --fg2:#9AAEBD; --fg3:#8CA0AD;
+    --signal:#38D6E0; --ember:#FF7A45; --amber:#F2B33D; --ok:#54E39B;
+    --d: Manrope, ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --t: "Be Vietnam Pro", ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --void:#EDF1F5; --deep:#E3E9EF;
+      --glass:rgba(255,255,255,.66); --glass2:rgba(255,255,255,.86);
+      --hair:rgba(10,25,40,.15); --hair2:rgba(10,25,40,.075);
+      --fg:#0C1821; --fg2:#3D5568; --fg3:#4C6072;
+      --signal:#0A6E78; --ember:#A83505; --amber:#7A5608; --ok:#11784F;
+    }
+  }
+  :root[data-theme="dark"] {
+    --void:#070B10; --deep:#0B1119;
+    --glass:rgba(255,255,255,.05); --glass2:rgba(255,255,255,.08);
+    --hair:rgba(255,255,255,.13); --hair2:rgba(255,255,255,.065);
+    --fg:#EAF1F6; --fg2:#9AAEBD; --fg3:#8CA0AD;
+    --signal:#38D6E0; --ember:#FF7A45; --amber:#F2B33D; --ok:#54E39B;
+  }
+  :root[data-theme="light"] {
+    --void:#EDF1F5; --deep:#E3E9EF;
+    --glass:rgba(255,255,255,.66); --glass2:rgba(255,255,255,.86);
+    --hair:rgba(10,25,40,.15); --hair2:rgba(10,25,40,.075);
+    --fg:#0C1821; --fg2:#3D5568; --fg3:#4C6072;
+    --signal:#0A6E78; --ember:#A83505; --amber:#7A5608; --ok:#11784F;
+  }
+
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--void); color:var(--fg); font-family:var(--d); font-size:0.82rem; line-height:1.55; -webkit-font-smoothing:antialiased; }
+  .app { max-width:760px; margin:0 auto; padding:0 14px 40px; }
+  .sr { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+
+  .hd { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; flex-wrap:wrap; padding:24px 2px 8px; }
+  .hd h1 { margin:0; font-weight:800; font-size:clamp(1.5rem,6vw,1.9rem); letter-spacing:-.04em; text-wrap:balance; }
+  .hd__s { margin:5px 0 0; font-size:.8125rem; color:var(--fg2); }
+  .stamp { font-size:.72rem; color:var(--fg3); font-variant-numeric:tabular-nums; padding-top:6px; }
+  .synth { margin:0 2px 18px; font-size:.7rem; color:var(--fg3); }
+
+  .field { position:absolute; inset:0; overflow:hidden; }
+  .wash { position:absolute; top:0; bottom:0; left:var(--x); width:var(--w); background:linear-gradient(90deg,transparent,color-mix(in oklab,var(--signal) 26%,transparent),transparent); filter:blur(13px); }
+
+  .thread { display:flex; flex-direction:column; gap:20px; }
+  .turn { display:flex; flex-direction:column; gap:7px; }
+  .turn--you { align-items:flex-end; }
+  .who { margin:0; font-size:.63rem; font-weight:700; letter-spacing:.13em; text-transform:uppercase; color:var(--fg3); }
+  .bub {
+    background:var(--deep); border:1px solid var(--hair2); border-radius:14px;
+    padding:14px 16px; max-width:60ch;
+  }
+  .bub p { font-family:var(--t); margin:0 0 9px; }
+  .bub p:last-child { margin:0; }
+  .bub b { font-weight:800; font-variant-numeric:tabular-nums; }
+  .bub a { color:var(--signal); }
+  .bub--you { background:var(--glass2); border-color:var(--hair); }
+
+  .tools { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:5px; }
+  .tools li {
+    display:flex; align-items:center; gap:9px; flex-wrap:wrap;
+    font-size:.7rem; padding:7px 11px;
+    background:var(--deep); border:1px solid var(--hair2); border-radius:8px;
+  }
+  .tn { font-weight:700; color:var(--signal); }
+  .ta { color:var(--fg3); font-variant-numeric:tabular-nums; }
+  .tr { margin-left:auto; font-weight:600; color:var(--fg2); }
+  .tr--none { color:var(--fg3); font-style:italic; }
+
+  /* The gate */
+  .prop { position:relative; border-radius:16px; overflow:hidden; background:var(--deep); border:1.5px solid color-mix(in oklab,var(--amber) 46%,transparent); margin-top:4px; }
+  .prop__g { position:relative; background:var(--glass); backdrop-filter:blur(24px) saturate(140%); -webkit-backdrop-filter:blur(24px) saturate(140%); padding:16px; }
+  .prop__hd { display:flex; align-items:baseline; justify-content:space-between; gap:12px; padding-bottom:12px; border-bottom:1px solid var(--hair2); }
+  .prop__hd h2 { margin:0; font-size:.72rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--amber); }
+  .prop__c { font-size:.72rem; font-weight:600; color:var(--fg3); font-variant-numeric:tabular-nums; }
+
+  .chg { padding:13px 0; border-bottom:1px solid var(--hair2); }
+  .chg__k { margin:0 0 9px; font-size:.88rem; font-weight:700; display:flex; align-items:center; gap:8px; }
+  .pm { display:inline-flex; align-items:center; justify-content:center; width:18px; height:18px; border-radius:8px; background:var(--ok); color:var(--void); font-weight:800; font-size:.8rem; flex:none; }
+  .chg__w { margin:0 0 9px; font-size:.78rem; color:var(--fg2); line-height:1.5; }
+  .chg__d { margin:0; display:grid; grid-template-columns:1fr; gap:7px; }
+  .chg__d div { display:flex; align-items:baseline; gap:10px; }
+  .chg__d dt { font-size:0.72rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--fg3); min-width:104px; flex:none; }
+  .chg__d dd { margin:0; font-size:.85rem; font-weight:600; }
+  .chg__d .num { font-variant-numeric:tabular-nums; font-weight:800; }
+  .chg__d .eff { color:var(--amber); }
+
+  .prop__n { margin:13px 0 0; font-size:.78rem; line-height:1.55; color:var(--fg2); max-width:60ch; }
+  .prop__a { display:flex; gap:9px; flex-wrap:wrap; margin-top:14px; }
+  .btn { font-family:inherit; font-size:.85rem; font-weight:700; border-radius:9px; padding:12px 20px; min-height:48px; cursor:pointer; border:1px solid var(--hair); background:var(--glass2); color:var(--fg); }
+  .btn:focus-visible { outline:2px solid var(--signal); outline-offset:2px; }
+  .btn--apply { background:var(--fg); color:var(--void); border-color:var(--fg); }
+  .btn--reject { color:var(--fg2); }
+  .btn--reject:hover { border-color:var(--fg3); }
+
+  .lim { background:var(--deep); border:1px solid var(--hair2); border-radius:14px; padding:14px 16px; }
+  .lim__h { margin:0 0 9px; font-size:.66rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--fg3); }
+  .lim ul { margin:0; padding-left:17px; }
+  .lim li { font-size:.8rem; color:var(--fg2); line-height:1.55; margin-bottom:5px; max-width:62ch; }
+  .lim li:last-child { margin-bottom:0; }
+
+  .comp { position:relative; border-radius:14px; overflow:hidden; background:var(--deep); border:1px solid var(--hair2); margin-top:20px; }
+  .comp__g { position:relative; background:var(--glass); backdrop-filter:blur(24px) saturate(140%); -webkit-backdrop-filter:blur(24px) saturate(140%); padding:12px; display:flex; gap:9px; }
+  .comp input {
+    flex:1; min-width:0; font-family:inherit; font-size:0.88rem; color:var(--fg);
+    background:var(--glass2); border:1px solid var(--hair); border-radius:9px;
+    padding:12px 14px; min-height:48px;
+  }
+  .comp input::placeholder { color:var(--fg3); }
+  .comp input:focus-visible { outline:2px solid var(--signal); outline-offset:1px; }
+  .send { font-family:inherit; font-size:.85rem; font-weight:700; border-radius:9px; padding:12px 18px; min-height:48px; cursor:pointer; background:var(--fg); color:var(--void); border:1px solid var(--fg); flex:none; }
+  .send:focus-visible { outline:2px solid var(--signal); outline-offset:2px; }
+
+  .foot { padding:20px 2px 0; margin-top:16px; border-top:1px solid var(--hair2); }
+  .foot p { margin:0; font-size:.78rem; color:var(--fg2); }
+
+  @media (min-width:640px) {
+    .app { padding:0 20px 48px; }
+    .chg__d { grid-template-columns:repeat(2,1fr); gap:9px 20px; }
+  }
+</style>
+
+</body>
+</html>

@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vocabulary — Super Observation Console</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="app">
+
+  <header class="hd">
+    <div>
+      <h1>Vocabulary</h1>
+      <p class="hd__s">Definitions the console owns and publishes to crawlers.</p>
+    </div>
+    <div class="hd__r">
+      <span class="ver">v14</span>
+      <span class="stg">3 staged</span>
+    </div>
+  </header>
+
+  <p class="synth">Illustrative data — no listings ingested, no crawler connected.</p>
+
+  <nav class="tabs" aria-label="Vocabulary sections">
+    <button type="button" class="tab tab--on">Item types <s>12</s></button>
+    <button type="button" class="tab">Conditions <s>4</s></button>
+    <button type="button" class="tab">Attributes <s>9</s></button>
+    <button type="button" class="tab">Channels <s>5</s></button>
+    <button type="button" class="tab">Gaps <s>12</s></button>
+  </nav>
+
+  <div class="bar">
+    <div class="bar__q">
+      <label class="sr" for="q">Filter item types</label>
+      <input id="q" type="search" placeholder="Filter item types…" autocomplete="off">
+    </div>
+    <button type="button" class="add">+ New item type</button>
+  </div>
+
+  <!-- LIST -->
+  <ul class="lt">
+    <li><button type="button" class="li">
+      <span class="li__n">iPhone 13 128GB</span>
+      <code class="li__s">iphone-13-128</code>
+      <span class="li__c">6 conditions</span>
+      <span class="li__ch">3 channels</span>
+      <span class="li__x"><s>19</s><i class="ok"></i></span>
+    </button></li>
+    <li><button type="button" class="li">
+      <span class="li__n">iPhone 13 256GB</span>
+      <code class="li__s">iphone-13-256</code>
+      <span class="li__c">6 conditions</span>
+      <span class="li__ch">3 channels</span>
+      <span class="li__x"><s>11</s><i class="ok"></i></span>
+    </button></li>
+    <li><button type="button" class="li">
+      <span class="li__n">iPhone 12 64GB</span>
+      <code class="li__s">iphone-12-64</code>
+      <span class="li__c">6 conditions</span>
+      <span class="li__ch">3 channels</span>
+      <span class="li__x"><s>14</s><i class="ok"></i></span>
+    </button></li>
+    <li><button type="button" class="li">
+      <span class="li__n">Xiaomi Redmi Note 13</span>
+      <code class="li__s">redmi-note-13</code>
+      <span class="li__c">6 conditions</span>
+      <span class="li__ch">4 channels</span>
+      <span class="li__x"><s>26</s><i class="ok"></i></span>
+    </button></li>
+    <li><button type="button" class="li">
+      <span class="li__n">AirPods Pro 2</span>
+      <code class="li__s">airpods-pro-2</code>
+      <span class="li__c">4 conditions</span>
+      <span class="li__ch">2 channels</span>
+      <span class="li__x"><s>17</s><i class="ok"></i></span>
+    </button></li>
+    <li><button type="button" class="li">
+      <span class="li__n">Samsung S23 128GB</span>
+      <code class="li__s">samsung-s23-128</code>
+      <span class="li__c">6 conditions</span>
+      <span class="li__ch">3 channels</span>
+      <span class="li__x"><s>9</s><i class="ok"></i></span>
+    </button></li>
+    <li><button type="button" class="li">
+      <span class="li__n">iPad Air 5</span>
+      <code class="li__s">ipad-air-5</code>
+      <span class="li__c">6 conditions</span>
+      <span class="li__ch">2 channels</span>
+      <span class="li__x"><s>12</s><i class="ok"></i></span>
+    </button></li>
+    <li><button type="button" class="li">
+      <span class="li__n">Sony WH-1000XM4</span>
+      <code class="li__s">sony-wh1000xm4</code>
+      <span class="li__c">4 conditions</span>
+      <span class="li__ch">2 channels</span>
+      <span class="li__x"><s>3</s><i class="thin"></i></span>
+    </button></li>
+    <li><button type="button" class="li">
+      <span class="li__n">iPhone 13 mini 128GB</span>
+      <code class="li__s">iphone-13-mini-128</code>
+      <span class="li__c">6 conditions</span>
+      <span class="li__ch">1 channel</span>
+      <span class="li__x"><s>4</s><i class="thin"></i></span>
+    </button></li>
+    <li><button type="button" class="li">
+      <span class="li__n">Dell XPS 13</span>
+      <code class="li__s">dell-xps-13</code>
+      <span class="li__c">5 conditions</span>
+      <span class="li__ch">1 channel</span>
+      <span class="li__x"><s>2</s><i class="thin"></i></span>
+    </button></li>
+    <li><button type="button" class="li li--stage">
+      <span class="li__n">Galaxy Buds 4</span>
+      <code class="li__s">galaxy-buds-4</code>
+      <span class="li__c">4 conditions</span>
+      <span class="li__ch">2 channels</span>
+      <span class="li__x"><s>0</s><i class="none"></i></span>
+    </button></li>
+    <li><button type="button" class="li">
+      <span class="li__n">iPhone 13 64GB</span>
+      <code class="li__s">iphone-13-64</code>
+      <span class="li__c">6 conditions</span>
+      <span class="li__ch">3 channels</span>
+      <span class="li__x"><s>7</s><i class="ok"></i></span>
+    </button></li>
+  </ul>
+
+  <!-- STAGED -->
+  <section class="pend" aria-labelledby="pend-h">
+    <div class="field" aria-hidden="true"><span class="wash" style="--x:0%;--w:50%"></span></div>
+    <div class="pend__g">
+      <div class="pend__hd">
+        <h2 id="pend-h">Staged</h2>
+        <span class="pend__c">publishes as v15</span>
+      </div>
+      <ul class="diff">
+        <li><span class="dc">galaxy-buds-4</span><span class="df">new item type</span></li>
+        <li><span class="dc">under warranty</span><span class="df">instruction rewritten</span></li>
+        <li><span class="dc">chotot.vn</span><span class="df">assigned types 7 → 8</span></li>
+      </ul>
+      <div class="pend__a">
+        <button type="button" class="b b--go">Review and publish</button>
+        <button type="button" class="b">Discard</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p>Every listing records the vocabulary version it was extracted under, so rewriting an instruction today does not change what yesterday's rows meant.</p>
+  </footer>
+</div>
+
+<!-- ============ MODAL ============ -->
+<div class="scrim" data-close hidden></div>
+
+<div class="modal" role="dialog" aria-modal="true" aria-labelledby="m-t" hidden>
+  <div class="field" aria-hidden="true"><span class="band" style="--x:34%;--w:30%;--i:.8"></span></div>
+  <div class="modal__g">
+
+    <div class="modal__hd">
+      <div>
+        <h2 id="m-t">iPhone 13 128GB</h2>
+        <code class="slug">iphone-13-128</code>
+        <span class="cnt">19 listings</span>
+      </div>
+      <button type="button" class="x" data-close aria-label="Close">✕</button>
+    </div>
+
+    <div class="modal__b">
+
+      <div class="tt">
+        <button type="button" class="tt__b tt__b--on">Conditions <s>6</s></button>
+        <button type="button" class="tt__b">Attributes <s>3</s></button>
+        <button type="button" class="tt__b">Variants <s>4</s></button>
+        <button type="button" class="tt__b">Channels <s>3</s></button>
+      </div>
+
+      <p class="note">Values below are published to crawlers as extraction instructions. Open one to read or edit what the crawler is told.</p>
+
+      <ul class="acc">
+        <li class="ac">
+          <button type="button" class="ac__b" aria-expanded="false" aria-controls="d1">
+            <span class="ac__v">new</span><span class="ac__o">1</span><span class="ac__x">excluded</span>
+            <span class="ac__p">Sealed, never opened or activated.</span>
+            <span class="ac__c" aria-hidden="true">▸</span>
+          </button>
+          <div class="ac__d" id="d1" hidden>
+            <p class="dk">Extraction instruction</p>
+            <p class="dt">Sealed, never opened, never activated. The seller is reselling an unused unit. If activation or any use is mentioned, this is not <b>new</b>. Stored and displayed, but never entering a secondhand baseline.</p>
+            <dl class="dm">
+              <div><dt>Order</dt><dd>1 of 6</dd></div>
+              <div><dt>Matched</dt><dd>31 listings</dd></div>
+              <div><dt>Last edited</dt><dd>v9 · 2 Jul</dd></div>
+            </dl>
+            <div class="da">
+              <button type="button" class="b">Edit instruction</button>
+              <button type="button" class="b">View matched listings</button>
+            </div>
+          </div>
+        
+        </li>
+        <li class="ac">
+          <button type="button" class="ac__b" aria-expanded="false" aria-controls="d2">
+            <span class="ac__v">fullbox</span><span class="ac__o">2</span>
+            <span class="ac__p">Complete packaging and accessories.</span>
+            <span class="ac__c" aria-hidden="true">▸</span>
+          </button>
+          <div class="ac__d" id="d2" hidden>
+            <p class="dk">Extraction instruction</p>
+            <p class="dt">Complete original packaging with all accessories present: box, charger, cable, documentation. Says nothing about wear — a visibly used phone can still be fullbox.</p>
+            <dl class="dm">
+              <div><dt>Order</dt><dd>2 of 6</dd></div>
+              <div><dt>Matched</dt><dd>74 listings</dd></div>
+              <div><dt>Last edited</dt><dd>v9 · 2 Jul</dd></div>
+            </dl>
+            <div class="da">
+              <button type="button" class="b">Edit instruction</button>
+              <button type="button" class="b">View matched listings</button>
+            </div>
+          </div>
+        
+        </li>
+        <li class="ac ac--open">
+          <button type="button" class="ac__b" aria-expanded="true" aria-controls="d3">
+            <span class="ac__v">likenew</span><span class="ac__o">3</span>
+            <span class="ac__p">No visible wear at normal distance.</span>
+            <span class="ac__c" aria-hidden="true">▾</span>
+          </button>
+          <div class="ac__d" id="d3">
+            <p class="dk">Extraction instruction</p>
+            <p class="dt">Used but with no visible wear at normal viewing distance. Vietnamese sellers write this as <em lang="vi">như mới</em>, <em lang="vi">đẹp như mới</em>, or <em lang="vi">mới 99%</em> when no defect is named. If any specific flaw is described, this is not <b>likenew</b>.</p>
+            <dl class="dm">
+              <div><dt>Order</dt><dd>3 of 6</dd></div>
+              <div><dt>Matched</dt><dd>112 listings</dd></div>
+              <div><dt>Last edited</dt><dd>v11 · 14 Jul</dd></div>
+            </dl>
+            <div class="da">
+              <button type="button" class="b">Edit instruction</button>
+              <button type="button" class="b">View matched listings</button>
+            </div>
+          </div>
+        </li>
+        <li class="ac">
+          <button type="button" class="ac__b" aria-expanded="false" aria-controls="d4">
+            <span class="ac__v">99%</span><span class="ac__o">4</span>
+            <span class="ac__p">Percentage claim, 95 or above.</span>
+            <span class="ac__c" aria-hidden="true">▸</span>
+          </button>
+          <div class="ac__d" id="d4" hidden>
+            <p class="dk">Extraction instruction</p>
+            <p class="dt">Seller claims near-perfect condition using a percentage. Treat <em lang="vi">99%</em>, <em lang="vi">98%</em>, and <em lang="vi">còn 99%</em> as this value. A stated percentage below 95 is <b>used</b>, not this.</p>
+            <dl class="dm">
+              <div><dt>Order</dt><dd>4 of 6</dd></div>
+              <div><dt>Matched</dt><dd>63 listings</dd></div>
+              <div><dt>Last edited</dt><dd>v12 · 19 Jul</dd></div>
+            </dl>
+            <div class="da">
+              <button type="button" class="b">Edit instruction</button>
+              <button type="button" class="b">View matched listings</button>
+            </div>
+          </div>
+        
+        </li>
+        <li class="ac ac--edit">
+          <button type="button" class="ac__b" aria-expanded="false" aria-controls="d5">
+            <span class="ac__v">under warranty</span><span class="ac__o">5</span>
+            <span class="ac__p">Active warranty with a stated period.</span>
+            <span class="ac__s">edited</span>
+            <span class="ac__c" aria-hidden="true">▸</span>
+          </button>
+          <div class="ac__d" id="d5" hidden>
+            <p class="dk">Extraction instruction</p>
+            <p class="dt">Manufacturer or shop warranty still active, with a remaining period stated. Look for <em lang="vi">còn bảo hành</em> followed by a duration. Warranty alone implies nothing about cosmetic condition.</p>
+            <dl class="dm">
+              <div><dt>Order</dt><dd>5 of 6</dd></div>
+              <div><dt>Matched</dt><dd>48 listings</dd></div>
+              <div><dt>Last edited</dt><dd>staged · v15</dd></div>
+            </dl>
+            <div class="da">
+              <button type="button" class="b">Edit instruction</button>
+              <button type="button" class="b">View matched listings</button>
+            </div>
+          </div>
+        
+        </li>
+        <li class="ac">
+          <button type="button" class="ac__b" aria-expanded="false" aria-controls="d6">
+            <span class="ac__v">used</span><span class="ac__o">6</span>
+            <span class="ac__p">Visible wear or a named defect.</span>
+            <span class="ac__c" aria-hidden="true">▸</span>
+          </button>
+          <div class="ac__d" id="d6" hidden>
+            <p class="dk">Extraction instruction</p>
+            <p class="dt">Working, with visible wear, a named defect, or a stated percentage below 95. The default when the seller describes any flaw.</p>
+            <dl class="dm">
+              <div><dt>Order</dt><dd>6 of 6</dd></div>
+              <div><dt>Matched</dt><dd>96 listings</dd></div>
+              <div><dt>Last edited</dt><dd>v9 · 2 Jul</dd></div>
+            </dl>
+            <div class="da">
+              <button type="button" class="b">Edit instruction</button>
+              <button type="button" class="b">View matched listings</button>
+            </div>
+          </div>
+        
+        </li>
+        <li><button type="button" class="add add--in">+ Add condition value</button></li>
+      </ul>
+
+      <div class="ch">
+        <div class="ch__hd">
+          <p class="ch__k">Extracted by</p>
+          <div class="bulk">
+            <button type="button" class="bk">All</button>
+            <button type="button" class="bk">None</button>
+          </div>
+        </div>
+        <div class="chl">
+          <label class="ck ck--on"><input type="checkbox" checked><span>chotot.vn</span></label>
+          <label class="ck ck--on"><input type="checkbox" checked><span>đồ công nghệ cũ</span></label>
+          <label class="ck ck--on"><input type="checkbox" checked><span>chợ điện thoại</span></label>
+          <label class="ck"><input type="checkbox"><span>marketplace</span></label>
+          <label class="ck ck--off"><input type="checkbox" disabled><span>thanh lý đồ cũ HN</span></label>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="modal__ft">
+      <span class="mft">Changes stage until you publish a new version.</span>
+      <div class="mfa">
+        <button type="button" class="b" data-close>Close</button>
+        <button type="button" class="b b--go">Stage changes</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<style>
+  :root {
+    --void:#070B10; --deep:#0B1119;
+    --glass:rgba(255,255,255,.05); --glass2:rgba(255,255,255,.08);
+    --hair:rgba(255,255,255,.13); --hair2:rgba(255,255,255,.065);
+    --fg:#EAF1F6; --fg2:#9AAEBD; --fg3:#8CA0AD;
+    --signal:#38D6E0; --ember:#FF7A45; --amber:#F2B33D; --ok:#54E39B;
+    --d: Manrope, ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --t: "Be Vietnam Pro", ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --void:#EDF1F5; --deep:#E3E9EF;
+      --glass:rgba(255,255,255,.66); --glass2:rgba(255,255,255,.86);
+      --hair:rgba(10,25,40,.15); --hair2:rgba(10,25,40,.075);
+      --fg:#0C1821; --fg2:#3D5568; --fg3:#4C6072;
+      --signal:#0A6E78; --ember:#A83505; --amber:#7A5608; --ok:#11784F;
+    }
+  }
+  :root[data-theme="dark"] {
+    --void:#070B10; --deep:#0B1119;
+    --glass:rgba(255,255,255,.05); --glass2:rgba(255,255,255,.08);
+    --hair:rgba(255,255,255,.13); --hair2:rgba(255,255,255,.065);
+    --fg:#EAF1F6; --fg2:#9AAEBD; --fg3:#8CA0AD;
+    --signal:#38D6E0; --ember:#FF7A45; --amber:#F2B33D; --ok:#54E39B;
+  }
+  :root[data-theme="light"] {
+    --void:#EDF1F5; --deep:#E3E9EF;
+    --glass:rgba(255,255,255,.66); --glass2:rgba(255,255,255,.86);
+    --hair:rgba(10,25,40,.15); --hair2:rgba(10,25,40,.075);
+    --fg:#0C1821; --fg2:#3D5568; --fg3:#4C6072;
+    --signal:#0A6E78; --ember:#A83505; --amber:#7A5608; --ok:#11784F;
+  }
+
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--void); color:var(--fg); font-family:var(--d); font-size:0.82rem; line-height:1.5; -webkit-font-smoothing:antialiased; }
+  .app { max-width:1000px; margin:0 auto; padding:0 14px 44px; }
+  .sr { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+
+  .hd { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; flex-wrap:wrap; padding:24px 2px 8px; }
+  .hd h1 { margin:0; font-weight:800; font-size:clamp(1.5rem,6vw,1.9rem); letter-spacing:-.04em; }
+  .hd__s { margin:5px 0 0; font-size:.8125rem; color:var(--fg2); }
+  .hd__r { display:flex; align-items:center; gap:8px; padding-top:6px; }
+  .ver { font-size:.72rem; font-weight:700; color:var(--signal); font-variant-numeric:tabular-nums; }
+  .stg { font-size:0.72rem; font-weight:700; color:var(--amber); border:1px solid color-mix(in oklab,var(--amber) 42%,transparent); border-radius:999px; padding:4px 10px; white-space:nowrap; }
+  .synth { margin:0 2px 16px; font-size:.7rem; color:var(--fg3); }
+
+  .field { position:absolute; inset:0; overflow:hidden; }
+  .wash { position:absolute; top:0; bottom:0; left:var(--x); width:var(--w); background:linear-gradient(90deg,transparent,color-mix(in oklab,var(--amber) 26%,transparent),transparent); filter:blur(13px); }
+  .band { position:absolute; top:0; bottom:0; left:var(--x); width:var(--w); background:linear-gradient(90deg,transparent,color-mix(in oklab,var(--signal) calc(var(--i)*56%),transparent),transparent); filter:blur(12px); }
+
+  .tabs { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px; }
+  .tab { font-family:inherit; font-size:.78rem; font-weight:600; color:var(--fg2); background:transparent; border:1px solid var(--hair); border-radius:999px; padding:9px 14px; min-height:42px; cursor:pointer; }
+  .tab s { text-decoration:none; color:var(--fg3); font-weight:500; margin-left:5px; }
+  .tab:hover { border-color:var(--fg3); }
+  .tab:focus-visible { outline:2px solid var(--signal); outline-offset:2px; }
+  .tab--on { background:var(--fg); color:var(--void); border-color:var(--fg); }
+  .tab--on s { color:var(--void); opacity:.6; }
+
+  .bar { display:flex; gap:9px; flex-wrap:wrap; margin-bottom:12px; }
+  .bar__q { flex:1; min-width:200px; }
+  .bar__q input {
+    width:100%; font-family:inherit; font-size:.88rem; color:var(--fg);
+    background:var(--glass2); border:1px solid var(--hair); border-radius:9px;
+    padding:11px 13px; min-height:46px;
+  }
+  .bar__q input::placeholder { color:var(--fg3); }
+  .bar__q input:focus-visible { outline:2px solid var(--signal); outline-offset:1px; }
+  .add { font-family:inherit; font-size:.8rem; font-weight:600; color:var(--signal); background:transparent; border:1px dashed color-mix(in oklab,var(--signal) 40%,transparent); border-radius:9px; padding:11px 15px; min-height:46px; cursor:pointer; white-space:nowrap; }
+  .add:focus-visible { outline:2px solid var(--signal); outline-offset:2px; }
+  .add--in { width:100%; margin-top:4px; }
+
+  /* list */
+  .lt { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:2px; }
+  .li {
+    width:100%; display:flex; align-items:center; gap:12px;
+    font-family:inherit; font-size:.88rem; font-weight:600; color:var(--fg2);
+    background:var(--deep); border:1px solid var(--hair2); border-radius:9px;
+    padding:13px 14px; min-height:52px; cursor:pointer; text-align:left;
+  }
+  .li:hover { border-color:var(--hair); color:var(--fg); background:var(--glass2); }
+  .li:focus-visible { outline:2px solid var(--signal); outline-offset:-2px; }
+  .li--stage { border-color:color-mix(in oklab,var(--ok) 38%,transparent); }
+  .li__n { font-weight:700; color:var(--fg); flex:none; }
+  .li__s { font-size:.71rem; color:var(--fg3); font-weight:600; background:var(--glass2); border:1px solid var(--hair2); border-radius:8px; padding:2px 7px; }
+  .li__c, .li__ch { font-size:.73rem; color:var(--fg3); font-weight:500; }
+  .li__ch { display:none; }
+  .li__x { display:flex; align-items:center; gap:8px; margin-left:auto; flex:none; }
+  .li__x s { text-decoration:none; font-size:.78rem; font-weight:700; color:var(--signal); font-variant-numeric:tabular-nums; }
+  .li__x:has(.thin) s { color:var(--fg2); }
+  .li__x:has(.none) s { color:var(--fg3); font-weight:500; }
+  .li__x i { width:7px; height:7px; border-radius:50%; }
+  .ok { background:var(--signal); }
+  .thin { background:var(--fg3); }
+  .none { background:transparent; border:1px solid var(--fg3); }
+
+  /* staged */
+  .pend { position:relative; border-radius:14px; overflow:hidden; background:var(--deep); border:1px solid color-mix(in oklab,var(--amber) 40%,transparent); margin-top:16px; }
+  .pend__g { position:relative; background:var(--glass); backdrop-filter:blur(24px) saturate(140%); -webkit-backdrop-filter:blur(24px) saturate(140%); padding:15px; }
+  .pend__hd { display:flex; align-items:baseline; justify-content:space-between; gap:12px; padding-bottom:11px; border-bottom:1px solid var(--hair2); }
+  .pend__hd h2 { margin:0; font-size:.7rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--amber); }
+  .pend__c { font-size:.72rem; font-weight:600; color:var(--fg3); }
+  .diff { list-style:none; margin:0; padding:0; }
+  .diff li { display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; padding:9px 0; border-bottom:1px solid var(--hair2); }
+  .diff li:last-child { border-bottom:0; }
+  .dc { font-size:.79rem; font-weight:700; min-width:120px; }
+  .df { font-size:.75rem; color:var(--fg3); font-weight:500; }
+  .pend__a { display:flex; gap:8px; flex-wrap:wrap; margin-top:13px; }
+
+  .b { font-family:inherit; font-size:.78rem; font-weight:600; color:var(--fg); background:var(--glass2); border:1px solid var(--hair); border-radius:8px; padding:10px 14px; min-height:44px; cursor:pointer; }
+  .b:hover { border-color:var(--fg3); }
+  .b:focus-visible { outline:2px solid var(--signal); outline-offset:2px; }
+  .b--go { background:var(--fg); color:var(--void); border-color:var(--fg); }
+
+  .foot { padding:20px 2px 0; margin-top:14px; border-top:1px solid var(--hair2); }
+  .foot p { margin:0; font-size:.77rem; color:var(--fg2); max-width:66ch; }
+
+  /* ===== modal ===== */
+  .scrim {
+    position:fixed; inset:0; z-index:40;
+    background:rgba(3,7,12,.72);
+    backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px);
+  }
+  @media (prefers-color-scheme: light) { .scrim { background:rgba(120,140,158,.5); } }
+  :root[data-theme="light"] .scrim { background:rgba(120,140,158,.5); }
+  :root[data-theme="dark"] .scrim { background:rgba(3,7,12,.72); }
+
+  .modal {
+    position:fixed; z-index:41;
+    left:50%; top:50%; transform:translate(-50%,-50%);
+    width:min(680px, calc(100vw - 24px));
+    max-height:min(86vh, 780px);
+    background:var(--deep); border:1px solid var(--hair);
+    border-radius:16px; overflow:hidden;
+    display:flex; flex-direction:column;
+    box-shadow:0 4px 10px rgba(0,0,0,.3), 0 24px 60px -20px rgba(0,0,0,.6);
+  }
+  .modal__g { position:relative; display:flex; flex-direction:column; min-height:0; background:var(--glass); backdrop-filter:blur(28px) saturate(150%); -webkit-backdrop-filter:blur(28px) saturate(150%); }
+
+  .modal__hd { display:flex; align-items:flex-start; justify-content:space-between; gap:14px; padding:16px 16px 14px; border-bottom:1px solid var(--hair2); flex:none; }
+  .modal__hd h2 { margin:0; font-size:1.05rem; font-weight:700; letter-spacing:-.03em; }
+  .slug { display:inline-block; margin:6px 8px 0 0; font-size:.71rem; color:var(--fg3); font-weight:600; background:var(--glass2); border:1px solid var(--hair2); border-radius:8px; padding:2px 7px; }
+  .cnt--none { color:var(--fg3) !important; font-weight:500; }
+  .cnt { font-size:.74rem; font-weight:600; color:var(--signal); font-variant-numeric:tabular-nums; }
+  .x { font-family:inherit; font-size:.9rem; color:var(--fg2); background:transparent; border:1px solid var(--hair2); border-radius:8px; width:40px; height:40px; cursor:pointer; flex:none; display:flex; align-items:center; justify-content:center; }
+  .x:hover { border-color:var(--fg3); color:var(--fg); }
+  .x:focus-visible { outline:2px solid var(--signal); outline-offset:2px; }
+
+  .modal__b { padding:15px 16px 16px; overflow-y:auto; min-height:0; flex:1; }
+
+  .tt { display:flex; gap:6px; flex-wrap:wrap; }
+  .tt__b { font-family:inherit; font-size:.75rem; font-weight:600; color:var(--fg2); background:transparent; border:1px solid var(--hair2); border-radius:8px; padding:8px 12px; min-height:40px; cursor:pointer; }
+  .tt__b s { text-decoration:none; color:var(--fg3); font-weight:500; margin-left:4px; }
+  .tt__b:hover { border-color:var(--fg3); }
+  .tt__b:focus-visible { outline:2px solid var(--signal); outline-offset:2px; }
+  .tt__b--on { background:var(--glass2); color:var(--fg); border-color:var(--hair); }
+
+  .note { margin:13px 0 11px; font-size:.75rem; color:var(--fg3); line-height:1.5; max-width:62ch; }
+
+  .acc { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:4px; }
+  .ac { border:1px solid var(--hair2); border-radius:9px; overflow:hidden; }
+  .ac--open { border-color:var(--hair); background:var(--glass2); }
+  .ac--edit { border-color:color-mix(in oklab,var(--amber) 38%,transparent); }
+  .ac__b { width:100%; display:flex; align-items:center; gap:10px; font-family:inherit; background:transparent; border:0; padding:11px 12px; min-height:48px; cursor:pointer; text-align:left; color:inherit; }
+  .ac__b:hover { background:var(--glass2); }
+  .ac__b:focus-visible { outline:2px solid var(--signal); outline-offset:-2px; }
+  .ac__v { font-size:.85rem; font-weight:700; flex:none; }
+  .ac__o { font-size:0.72rem; font-weight:700; color:var(--fg3); font-variant-numeric:tabular-nums; flex:none; }
+  .ac__x, .ac__s { font-size:.62rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--amber); flex:none; }
+  .ac__p { font-family:var(--t); font-size:.78rem; color:var(--fg3); flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .ac__c { color:var(--fg3); font-size:.75rem; flex:none; }
+
+  .ac__d { padding:0 12px 13px; }
+  .dk { margin:0 0 6px; font-size:.63rem; font-weight:700; letter-spacing:.11em; text-transform:uppercase; color:var(--signal); }
+  .dt { font-family:var(--t); margin:0; font-size:.82rem; line-height:1.62; color:var(--fg2); max-width:64ch; }
+  .dt b { color:var(--fg); font-weight:700; }
+  .dt em { font-style:normal; color:var(--fg); background:var(--glass2); border:1px solid var(--hair2); border-radius:2px; padding:0 5px; }
+  .dm { display:flex; gap:22px; flex-wrap:wrap; margin:13px 0 0; padding-top:11px; border-top:1px solid var(--hair2); }
+  .dm div { display:flex; flex-direction:column; gap:2px; }
+  .dm dt { font-size:.62rem; font-weight:600; letter-spacing:.09em; text-transform:uppercase; color:var(--fg3); }
+  .dm dd { margin:0; font-size:.8rem; font-weight:600; font-variant-numeric:tabular-nums; }
+  .da { display:flex; gap:7px; flex-wrap:wrap; margin-top:13px; }
+
+  .ch { margin-top:16px; padding-top:14px; border-top:1px solid var(--hair2); }
+  .ch__hd { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:9px; }
+  .ch__k { margin:0; font-size:.66rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--fg3); }
+  .bulk { display:flex; gap:5px; }
+  .bk { font-family:inherit; font-size:.7rem; font-weight:600; color:var(--fg2); background:transparent; border:1px solid var(--hair); border-radius:8px; padding:6px 10px; min-height:34px; cursor:pointer; }
+  .bk:hover { border-color:var(--fg3); }
+  .bk:focus-visible { outline:2px solid var(--signal); outline-offset:2px; }
+  .chl { display:flex; gap:6px; flex-wrap:wrap; }
+  .ck { display:inline-flex; align-items:center; gap:7px; font-size:.76rem; font-weight:600; color:var(--fg2); background:var(--glass2); border:1px solid var(--hair2); border-radius:8px; padding:8px 11px; min-height:40px; cursor:pointer; }
+  .ck input { width:14px; height:14px; accent-color:var(--signal); flex:none; margin:0; }
+  .ck--on { color:var(--fg); border-color:color-mix(in oklab,var(--signal) 34%,transparent); }
+  .ck--off { opacity:.45; cursor:not-allowed; }
+
+  .modal__ft { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:13px 16px; border-top:1px solid var(--hair2); background:var(--glass2); flex:none; }
+  .mft { font-size:.73rem; color:var(--fg3); }
+  .mfa { display:flex; gap:8px; }
+
+  @media (min-width:760px) {
+    .app { padding:0 20px 48px; }
+    .li__ch { display:inline; }
+  }
+
+  /* closed by default; the list opens it */
+  .scrim[hidden], .modal[hidden] { display:none; }
+  body.locked { overflow:hidden; }
+</style>
+<script>
+(function () {
+  var scrim = document.querySelector('.scrim');
+  var modal = document.querySelector('.modal');
+  var title = document.getElementById('m-t');
+  var slug  = modal.querySelector('.slug');
+  var cnt   = modal.querySelector('.cnt');
+  var opener = null;
+
+  function open(btn) {
+    opener = btn;
+    title.textContent = btn.querySelector('.li__n').textContent;
+    slug.textContent  = btn.querySelector('.li__s').textContent;
+    var n = btn.querySelector('.li__x s').textContent.trim();
+    cnt.textContent = n === '0' ? 'nothing observed' : n + ' listings';
+    cnt.classList.toggle('cnt--none', n === '0');
+    scrim.hidden = false;
+    modal.hidden = false;
+    document.body.classList.add('locked');
+    modal.querySelector('.x').focus();
+  }
+
+  function close() {
+    scrim.hidden = true;
+    modal.hidden = true;
+    document.body.classList.remove('locked');
+    if (opener) { opener.focus(); opener = null; }
+  }
+
+  document.querySelectorAll('.li').forEach(function (btn) {
+    btn.addEventListener('click', function () { open(btn); });
+  });
+
+  document.querySelectorAll('[data-close]').forEach(function (el) {
+    el.addEventListener('click', close);
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !modal.hidden) close();
+  });
+
+  // keep focus inside the dialog
+  modal.addEventListener('keydown', function (e) {
+    if (e.key !== 'Tab') return;
+    var f = Array.prototype.filter.call(
+      modal.querySelectorAll('button:not([disabled]), input:not([disabled]), [href]'),
+      function (el) { return el.offsetParent !== null; });
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+
+  // condition rows expand in place
+  modal.querySelectorAll('.ac__b').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var row = b.parentElement;
+      var body = row.querySelector('.ac__d');
+      var open = row.classList.toggle('ac--open');
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+      var caret = b.querySelector('.ac__c');
+      if (caret) caret.textContent = open ? '▾' : '▸';
+      if (body) body.hidden = !open;
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
